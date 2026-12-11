@@ -1,0 +1,19 @@
+name: BTC seven-day replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/btc-usd/replay.py'
+      - '.github/workflows/btc-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/btc-usd/replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: btc-replay
+          path: btc-replay/
