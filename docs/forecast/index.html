@@ -4,10 +4,10 @@
 <a href="../">Apex Market Pros</a><h1>BTC/USD five-minute forecast test</h1>
 <p>Coinbase spot market · Five-minute candles · All times UTC</p>
 <section><h2>Forward forecast</h2><strong id="call">Waiting for data</strong><p id="status" aria-live="polite"></p></section>
-<section><h2>Order-book forecast</h2><strong id="bookCall">Waiting for quote</strong><p id="bookQuote"></p><p id="bookRecord"></p><small>More BTC resting at the best bid predicts up. More at the best ask predicts down. Equal size abstains. Scored only on future candles.</small></section><section><h2>Historical replay</h2><p id="replay"></p><p><b>Seven-day price-momentum replay · December 4–10, 2026 UTC</b><br>961 of 2,014 correct (47.7%). Always up was correct 980 times (48.7%). All 2,016 expected exchange candles were present. <a href="https://github.com/jsmith8585/test/actions/runs/48762541290">Run and raw dataset</a></p></section>
+<section><h2>Order-book forecast</h2><strong id="bookCall">Waiting for quote</strong><p id="bookQuote"></p><p id="bookRecord"></p><p><a href="https://github.com/jsmith8585/test/blob/main/research/btc-usd/result-2026-12-11T1020Z.json">First recorded live test</a> · Dec 11, 05:20–05:25 ET: $46,840.44 open → $46,791.91 close. Momentum called down; quote size called up.</p><small>More BTC resting at the best bid predicts up. More at the best ask predicts down. Equal size abstains. Scored only on future candles.</small></section><section><h2>Historical replay</h2><p id="replay"></p><p><b>Seven-day price-momentum replay · December 4–10, 2026 UTC</b><br>961 of 2,014 correct (47.7%). Always up was correct 980 times (48.7%). All 2,016 expected exchange candles were present. <a href="https://github.com/jsmith8585/test/actions/runs/48762541290">Run and raw dataset</a></p></section>
 <section><h2>Forward record on this browser</h2><p id="record"></p><ol id="history"></ol></section>
 <small>Fixed rule: use the last completed candle’s direction to forecast the next candle that has yet to open. Skip the currently forming candle. Flat signals abstain, flat outcomes count as misses. The baseline calls up on the same eligible candles. Accuracy measures direction only. This page checks every 30 seconds while open.</small>
-<script src="./book.js"></script><script>
+<script src="./book.js?v=2"></script><script>
 const step=300, key='apex-coinbase-btcusd-forward-v1';
 const el=id=>document.getElementById(id);
 const utc=t=>new Date(t*1000).toISOString().slice(0,19).replace('T',' ');
