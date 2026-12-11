@@ -1,0 +1,17 @@
+{
+  "exchange": "Coinbase Exchange",
+  "symbol": "BTC-USD",
+  "snapshot": "2026-12-11T10:19:36.303680426Z",
+  "target_start": "2026-12-11T10:20:00Z",
+  "target_end": "2026-12-11T10:25:00Z",
+  "bid": [
+    46836.05,
+    0.1659953
+  ],
+  "ask": [
+    46836.06,
+    0.04971661
+  ],
+  "forecast": "close above open",
+  "rule": "Compare BTC size at the best bid and best ask. Larger bid predicts up."
+}
