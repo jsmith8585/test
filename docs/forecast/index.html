@@ -4,10 +4,10 @@
 <a href="../">Apex Market Pros</a><h1>BTC/USD five-minute forecast test</h1>
 <p>Coinbase spot market · Five-minute candles · All times UTC</p>
 <section><h2>Forward forecast</h2><strong id="call">Waiting for data</strong><p id="status" aria-live="polite"></p></section>
-<section><h2>Historical replay</h2><p id="replay"></p></section>
+<section><h2>Order-book forecast</h2><strong id="bookCall">Waiting for quote</strong><p id="bookQuote"></p><p id="bookRecord"></p><small>More BTC resting at the best bid predicts up. More at the best ask predicts down. Equal size abstains. Scored only on future candles.</small></section><section><h2>Historical replay</h2><p id="replay"></p></section>
 <section><h2>Forward record on this browser</h2><p id="record"></p><ol id="history"></ol></section>
 <small>Fixed rule: use the last completed candle’s direction to forecast the next candle that has yet to open. Skip the currently forming candle. Flat signals abstain, flat outcomes count as misses. The baseline calls up on the same eligible candles. Accuracy measures direction only. This page checks every 30 seconds while open.</small>
-<script>
+<script src="./book.js"></script><script>
 const step=300, key='apex-coinbase-btcusd-forward-v1';
 const el=id=>document.getElementById(id);
 const utc=t=>new Date(t*1000).toISOString().slice(0,19).replace('T',' ');
@@ -40,7 +40,8 @@ async function refresh(){
  const settled=log.filter(x=>x.actual!=null),wins=settled.filter(x=>x.actual===x.signal).length;
  el('record').textContent=wins+'/'+settled.length+' correct ('+rate(wins,settled.length)+'). '+log.filter(x=>x.actual==null).length+' awaiting outcome.';
  el('history').replaceChildren(...log.slice(-8).reverse().map(x=>{const li=document.createElement('li');li.textContent=utc(x.start)+' · '+label(x.signal)+' · '+(x.actual==null?'unscored':'actual '+label(x.actual));return li;}));
- }catch(e){el('call').textContent='Forecast unavailable';el('status').textContent=e.message;}
+ try{await updateBook(bars);}catch(e){el('bookCall').textContent='Book forecast unavailable';el('bookQuote').textContent=e.message;}
+ }catch(e){el('bookCall').textContent='Book forecast unavailable';el('call').textContent='Forecast unavailable';el('status').textContent=e.message;}
  finally{setTimeout(refresh,30000);}
 }
 refresh();
