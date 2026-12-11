@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>BTC/USD forecast test · Apex</title>
+<style>body{background:#0b1320;color:#edf5fa;font:17px/1.5 system-ui;max-width:740px;margin:6vh auto;padding:0 24px}a{color:#8dddcf}h1{line-height:1.1}section{border-top:1px solid #374355;padding:13px 0}strong{color:#8dddcf}li{margin:.45em 0}small{color:#b8c8d1}</style>
+<a href="../">Apex Market Pros</a><h1>BTC/USD five-minute forecast test</h1>
+<p>Coinbase spot market · Five-minute candles · All times UTC</p>
+<section><h2>Forward forecast</h2><strong id="call">Waiting for data</strong><p id="status" aria-live="polite"></p></section>
+<section><h2>Historical replay</h2><p id="replay"></p></section>
+<section><h2>Forward record on this browser</h2><p id="record"></p><ol id="history"></ol></section>
+<small>Fixed rule: use the last completed candle’s direction to forecast the next candle that has yet to open. Skip the currently forming candle. Flat signals abstain, flat outcomes count as misses. The baseline calls up on the same eligible candles. Accuracy measures direction only. This page checks every 30 seconds while open.</small>
+<script>
+const step=300, key='apex-coinbase-btcusd-forward-v1';
+const el=id=>document.getElementById(id);
+const utc=t=>new Date(t*1000).toISOString().slice(0,19).replace('T',' ');
+const sign=b=>Math.sign(b[4]-b[3]);
+const label=n=>n>0?'UP':n<0?'DOWN':'FLAT';
+const rate=(n,d)=>d? (100*n/d).toFixed(1)+'%':'—';
+async function refresh(){
+ try{
+ const response=await fetch('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=300',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('Coinbase HTTP '+response.status);
+ const rows=await response.json(),now=Math.floor(Date.now()/1000),bucket=now-now%step;
+ if(!Array.isArray(rows))throw Error('Unexpected candle response');
+ const bars=new Map(rows.filter(b=>Array.isArray(b)&&b.length>=6&&b.every(Number.isFinite)&&b[0]+step<=now&&b[0]%step===0&&b[3]>0&&b[4]>0).map(b=>[b[0],b]));
+ let n=0,hits=0,up=0;
+ for(const [t,b] of bars){const target=bars.get(t+2*step);if(!target||!bars.has(t+step)||!sign(b))continue;n++;hits+=sign(b)===sign(target);up+=sign(target)>0;}
+ if(!n)throw Error('Insufficient complete candles');
+ el('replay').textContent=hits+'/'+n+' correct ('+rate(hits,n)+'). Always-up baseline: '+up+'/'+n+' ('+rate(up,n)+'). Sample ends '+utc(Math.max(...bars.keys())+step)+'.';
+ const log=JSON.parse(localStorage.getItem(key)||'[]');
+ for(const x of log){if(x.actual==null&&bars.has(x.start))x.actual=sign(bars.get(x.start));}
+ const b=bars.get(bucket-step),start=bucket+step;
+ if(!b){el('call').textContent='No current forecast';el('status').textContent='Latest completed candle unavailable.';}
+ else{
+ const direction=sign(b);
+ let x=log.find(e=>e.start===start);
+ if(!x&&direction){x={made:now,start,signal:direction};log.push(x);}
+ el('call').textContent=x?label(x.signal)+' · '+utc(start)+' to '+utc(start+step):'Flat input · abstaining';
+ el('status').textContent='Last closed BTC/USD price: $'+b[4].toLocaleString('en-US')+'. '+(x?'Forecast recorded '+utc(x.made)+'.':'');
+ }
+ localStorage.setItem(key,JSON.stringify(log));
+ const settled=log.filter(x=>x.actual!=null),wins=settled.filter(x=>x.actual===x.signal).length;
+ el('record').textContent=wins+'/'+settled.length+' correct ('+rate(wins,settled.length)+'). '+log.filter(x=>x.actual==null).length+' awaiting outcome.';
+ el('history').replaceChildren(...log.slice(-8).reverse().map(x=>{const li=document.createElement('li');li.textContent=utc(x.start)+' · '+label(x.signal)+' · '+(x.actual==null?'unscored':'actual '+label(x.actual));return li;}));
+ }catch(e){el('call').textContent='Forecast unavailable';el('status').textContent=e.message;}
+ finally{setTimeout(refresh,30000);}
+}
+refresh();
+</script></html>
