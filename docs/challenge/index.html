@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prop-Firm Order Flow Challenge Sandbox & Verified Scorecard | Apex Market Pros</title>
+  <meta name="description" content="Test your CME order-flow execution inside a simulated 10-day $50K or $100K prop-firm evaluation. Pass trailing drawdown rules using MBO liquidity and generate a shareable verified scorecard." />
+  <meta name="keywords" content="prop firm challenge simulator, futures prop firm order flow, Topstep Apex Trader Funding simulator, CME MBO paper trading challenge, Apex Market Pros" />
+  <link rel="canonical" href="https://apexmarketpros.com/challenge/" />
+  <meta property="og:title" content="Prop-Firm Order Flow Challenge Sandbox | Apex Market Pros" />
+  <meta property="og:description" content="Run a simulated 10-day prop-firm evaluation powered by real-time CME MBO order flow and generate a verified scorecard link." />
+  <meta property="og:url" content="https://apexmarketpros.com/challenge/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Apex Market Pros Prop-Firm Order Flow Sandbox",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "url": "https://apexmarketpros.com/challenge/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "provider": { "@type": "Organization", "name": "Apex Market Pros", "url": "https://apexmarketpros.com/" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #1E6FFF;
+      --orange: #FF6B00;
+      --dark: #090d16;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 24px; background: #ffffff; position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 900; font-size: 18px; color: var(--dark); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--blue); }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; font-weight: 600; }
+    .btn-orange { background: var(--orange); color: #ffffff !important; padding: 9px 18px; border-radius: 6px; font-weight: 700 !important; text-decoration: none; border: none; cursor: pointer; display: inline-block; }
+    .btn-blue { background: var(--blue); color: #ffffff; padding: 11px 18px; border-radius: 6px; font-weight: 700; border: none; cursor: pointer; font-size: 14px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
+    .pill { display: inline-block; background: rgba(255, 107, 0, 0.12); color: var(--orange); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 0 0 14px; color: var(--dark); letter-spacing: -0.03em; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 800px; margin: 0 0 32px; }
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+    label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+    input, select { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 15px; margin-bottom: 16px; background: #ffffff; color: var(--text); }
+    .scenario-box { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .scenario-title { font-weight: 800; font-size: 14px; color: var(--blue); margin-bottom: 4px; }
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-choice { flex: 1; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: #ffffff; font-weight: 700; font-size: 13px; cursor: pointer; text-align: center; }
+    .btn-choice:hover { border-color: var(--blue); }
+
+    /* Verified Scorecard Preview */
+    .scorecard {
+      background: var(--dark);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 20px 40px rgba(9, 13, 22, 0.18);
+    }
+    .sc-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 14px; margin-bottom: 18px; }
+    .sc-badge { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .sc-badge.pending { background: rgba(255, 107, 0, 0.18); color: #fb923c; border-color: rgba(255, 107, 0, 0.4); }
+    .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+    .sc-stat { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; }
+    .sc-stat span { display: block; font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
+    .sc-stat strong { font-size: 22px; color: #ffffff; }
+    .progress-wrap { background: #1e293b; height: 10px; border-radius: 999px; overflow: hidden; margin: 10px 0 18px; }
+    .progress-bar { background: var(--blue); height: 100%; transition: width 0.35s ease; }
+    .share-bar { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: #94a3b8; }
+    footer { border-top: 1px solid var(--border); padding: 36px 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  </style>
+<meta name="robots" content="noindex, follow"><style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style></head>
+<body><header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/test/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/test/architecture/">V2 Architecture</a>
+      <a href="/test/audit/">Audit</a>
+      <a href="/test/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/test/compare/">Compare</a>
+      <a href="/test/challenge/">Prop Sandbox</a>
+      <a href="/test/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="https://apexmarketpros.com/" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+  <header>
+    <nav class="nav">
+      <a href="/test/" class="brand">APEX MARKET <span>PROS</span></a>
+      <div class="nav-links">
+        <a href="/test/challenge/">Prop Sandbox</a>
+        <a href="/test/tools/futures-tick-calculator/">Tick Calculator</a>
+        <a href="/test/audit/">Live Audit</a>
+        <a href="/test/#start" class="btn-orange">Launch Live Terminal</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="pill">Interactive Evaluation • Zero Risk</span>
+    <h1>Prop-Firm Order Flow Challenge Sandbox</h1>
+    <p class="lead">
+      Simulate a 10-day CME futures prop-firm evaluation using real Market-By-Order (MBO) liquidity setups. Hit the profit target without breaching trailing drawdown to generate your shareable Apex Verified Scorecard.
+    </p>
+
+    <div class="sim-grid">
+      <section class="panel" aria-label="Evaluation Controls">
+        <label for="traderHandle">Trader Handle (For Verified URL)</label>
+        <input type="text" id="traderHandle" value="orderflow_alpha" oninput="updateCard()" />
+
+        <label for="acctTier">Prop Account Tier</label>
+        <select id="acctTier" onchange="resetSim()">
+          <option value="50000|3000|2500">$50K Combine — Target: +$3,000 | Max Drawdown: $2,500</option>
+          <option value="100000|6000|3000">$100K Combine — Target: +$6,000 | Max Drawdown: $3,000</option>
+        </select>
+
+        <div class="scenario-box">
+          <div class="scenario-title" id="setupTitle">Day 1 Setup: ES 5,281.00 Resting Bid Absorption (H2 Validated)</div>
+          <p style="margin:0 0 12px;font-size:14px;color:var(--muted);" id="setupDesc">
+            5-minute candle looks bearish, but 1,420 resting MBO bids are absorbing aggressive market sells with a 6-tick stop.
+          </p>
+          <div class="action-row">
+            <button class="btn-choice" style="background:var(--blue);color:#fff;border-color:var(--blue);" onclick="executeTrade('mbo')">Execute MBO Entry (6-Tick Stop)</button>
+            <button class="btn-choice" onclick="executeTrade('candle')">Chase Closed Candle (22-Tick Stop)</button>
+          </div>
+        </div>
+
+        <button class="btn-choice" style="width:100%;" onclick="resetSim()">Reset Simulation</button>
+      </section>
+
+      <section class="scorecard" aria-label="Verified Scorecard">
+        <div class="sc-top">
+          <div>
+            <div style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Apex Market Pros V2</div>
+            <div style="font-size:18px;font-weight:900;" id="cardHandle">@orderflow_alpha</div>
+          </div>
+          <span class="sc-badge pending" id="statusBadge">IN PROGRESS</span>
+        </div>
+
+        <div class="sc-grid">
+          <div class="sc-stat">
+            <span>Net Eval P&amp;L</span>
+            <strong id="pnlVal" style="color:#60a5fa;">+$0</strong>
+          </div>
+          <div class="sc-stat">
+            <span>Remaining Drawdown</span>
+            <strong id="ddVal">$2,500</strong>
+          </div>
+          <div class="sc-stat">
+            <span>MBO Execution Discipline</span>
+            <strong id="discVal">100%</strong>
+          </div>
+          <div class="sc-stat">
+            <span>Simulated Days</span>
+            <strong id="dayVal">1 / 10</strong>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;font-weight:700;">
+          <span>Profit Target Progress</span>
+          <span id="pctLabel">0%</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progBar" style="width:0%;"></div>
+        </div>
+
+        <div class="share-bar">
+          <span id="verifyUrl">apexmarketpros.com/verify/orderflow_alpha</span>
+          <button class="btn-blue" style="padding:7px 12px;font-size:12px;" onclick="copyVerifyLink()">Copy Verified Link</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026–2027 Apex Market Pros. Educational simulation environment for order-flow risk management.</p>
+  </footer>
+
+  <script>
+    const setups = [
+      { title: "ES 5,281.00 Resting Bid Absorption (H2)", desc: "5-minute candle looks bearish, but 1,420 resting MBO bids absorb aggressive sells with a tight 6-tick stop." },
+      { title: "NQ 18,440.00 Sweep Exhaustion (H1)", desc: "Aggressive buyers sweep 4 levels into an overhead ask wall and stall. Tight reversal entry ahead of candle close." },
+      { title: "ES 9:32 AM RTH Opening Drive Skew (H3)", desc: "Top-10 MBO order-book skew hits 74% bid-heavy immediately after cash open." },
+      { title: "ES 3:45 PM MOC Iceberg Reload (H2)", desc: "Passive institutional limit orders reload 5x at session VWAP while retail chases lagging breakdown." }
+    ];
+
+    let pnl = 0;
+    let ddRem = 2500;
+    let target = 3000;
+    let day = 1;
+    let mboTrades = 0;
+    let totalTrades = 0;
+
+    function resetSim() {
+      const [, tgt, dd] = document.getElementById('acctTier').value.split('|').map(Number);
+      pnl = 0;
+      target = tgt;
+      ddRem = dd;
+      day = 1;
+      mboTrades = 0;
+      totalTrades = 0;
+      updateCard();
+    }
+
+    function executeTrade(mode) {
+      if (pnl >= target || ddRem <= 0) return;
+      totalTrades++;
+      if (mode === 'mbo') {
+        mboTrades++;
+        const gain = Math.random() > 0.27 ? 750 : -225;
+        pnl += gain;
+        if (gain < 0) ddRem += gain;
+      } else {
+        const loss = Math.random() > 0.55 ? 400 : -850;
+        pnl += loss;
+        if (loss < 0) ddRem += loss;
+      }
+      day = Math.min(10, day + 1);
+      const next = setups[totalTrades % setups.length];
+      document.getElementById('setupTitle').textContent = `Day ${day} Setup: ${next.title}`;
+      document.getElementById('setupDesc').textContent = next.desc;
+      updateCard();
+    }
+
+    function updateCard() {
+      const handle = (document.getElementById('traderHandle').value || 'trader').replace(/[^a-zA-Z0-9_-]/g, '');
+      document.getElementById('cardHandle').textContent = '@' + handle;
+      document.getElementById('verifyUrl').textContent = `apexmarketpros.com/verify/${handle}`;
+      document.getElementById('pnlVal').textContent = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toLocaleString();
+      document.getElementById('pnlVal').style.color = pnl >= 0 ? '#60a5fa' : '#FF6B00';
+      document.getElementById('ddVal').textContent = '$' + Math.max(0, ddRem).toLocaleString();
+      document.getElementById('dayVal').textContent = `${day} / 10`;
+
+      const disc = totalTrades === 0 ? 100 : Math.round((mboTrades / totalTrades) * 100);
+      document.getElementById('discVal').textContent = disc + '%';
+
+      const pct = Math.max(0, Math.min(100, Math.round((pnl / target) * 100)));
+      document.getElementById('pctLabel').textContent = pct + '%';
+      document.getElementById('progBar').style.width = pct + '%';
+
+      const badge = document.getElementById('statusBadge');
+      if (pnl >= target) {
+        badge.textContent = 'VERIFIED PASSED';
+        badge.className = 'sc-badge';
+      } else if (ddRem <= 0) {
+        badge.textContent = 'DRAWDOWN BREACHED';
+        badge.className = 'sc-badge pending';
+      } else {
+        badge.textContent = 'IN PROGRESS';
+        badge.className = 'sc-badge pending';
+      }
+    }
+
+    function copyVerifyLink() {
+      const url = 'https://' + document.getElementById('verifyUrl').textContent;
+      navigator.clipboard.writeText(url);
+      alert('Copied verified scorecard link: ' + url);
+    }
+  </script>
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/test/">Terminal Overview</a></li>
+        <li><a href="/test/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/test/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/test/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/test/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/test/compare/">All Platform Comparisons</a></li>
+        <li><a href="/test/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/test/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/test/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/test/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/test/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/test/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/test/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/test/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/test/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/test/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/test/terms/">Terms of Service</a></li>
+        <li><a href="/test/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "version": "2.0",
+  "domain": "https://apexmarketpros.com",
+  "attribution_rules": {
+    "storage_key": "amp_first_touch_attribution",
+    "cookie_ttl_days": 30,
+    "preserve_first_touch": true,
+    "pass_to_checkout_metadata": true
+  },
+  "channels": [
+    {
+      "source": "liquidity_widget",
+      "medium": "embed_iframe",
+      "campaigns": ["es_skew_gauge", "nq_skew_gauge"],
+      "example_url": "https://apexmarketpros.com/?utm_source=liquidity_widget&utm_medium=embed_iframe&utm_campaign=es_skew_gauge"
+    },
+    {
+      "source": "discord_bot",
+      "medium": "webhook_alert",
+      "campaigns": ["h1_sweep_exhaustion", "h2_passive_absorption", "h3_book_skew"],
+      "example_url": "https://apexmarketpros.com/markets/es-futures/?utm_source=discord_bot&utm_medium=webhook_alert&utm_campaign=h2_passive_absorption"
+    },
+    {
+      "source": "x_twitter",
+      "medium": "daily_candle_trap_card",
+      "campaigns": ["post_close_audit_es", "post_close_audit_nq"],
+      "example_url": "https://apexmarketpros.com/audit/?utm_source=x_twitter&utm_medium=daily_candle_trap_card&utm_campaign=post_close_audit_es"
+    },
+    {
+      "source": "github_open_source",
+      "medium": "repo_readme",
+      "campaigns": ["apex_mbo_hypothesis_harness"],
+      "example_url": "https://apexmarketpros.com/architecture/?utm_source=github_open_source&utm_medium=repo_readme&utm_campaign=apex_mbo_hypothesis_harness"
+    },
+    {
+      "source": "free_tools",
+      "medium": "internal_funnel",
+      "campaigns": ["tick_calculator", "prop_drawdown_simulator", "cme_market_hours", "execution_quiz", "ten_day_sandbox"],
+      "example_url": "https://apexmarketpros.com/pricing/?utm_source=free_tools&utm_medium=internal_funnel&utm_campaign=prop_drawdown_simulator"
+    },
+    {
+      "source": "educator_partner",
+      "medium": "affiliate_30pct",
+      "campaigns": ["vanity_referral_code"],
+      "example_url": "https://apexmarketpros.com/?utm_source=educator_partner&utm_medium=affiliate_30pct&utm_campaign={{partner_code}}"
+    }
+  ],
+  "conversion_events": [
+    { "event": "tool_interaction", "description": "User computes tick math, drawdown survival, or switches 0DTE/market tab" },
+    { "event": "quiz_completed", "description": "User finishes 4-question execution diagnostic and views archetype prescription" },
+    { "event": "sandbox_passed", "description": "User completes 10-day prop simulation and generates verified scorecard URL" },
+    { "event": "free_signup_started", "description": "User clicks Google or Email SSO CTA with preserved landing symbol & UTM" },
+    { "event": "founding_member_checkout", "description": "User upgrades to Pro or Pro+ Founding Member tier (first 500 cap)" }
+  ]
+}

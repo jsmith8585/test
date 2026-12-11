@@ -1,0 +1,157 @@
+<!-- =====================================================================
+     UNIFIED GLOBAL HEADER & 4-COLUMN SEO FOOTER (public/components/global-chrome.html)
+     ===================================================================== -->
+<style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style>
+
+<header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/architecture/">V2 Architecture</a>
+      <a href="/audit/">Live Audit (72.4%)</a>
+      <a href="/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/compare/">Compare</a>
+      <a href="/challenge/">Prop Sandbox</a>
+      <a href="/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="/#start" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/">Terminal Overview</a></li>
+        <li><a href="/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/compare/">All Platform Comparisons</a></li>
+        <li><a href="/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+name: Ping IndexNow on Production Deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  indexnow-ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run IndexNow Instant Pinger
+        env:
+          INDEXNOW_KEY: "578cf1868f0044c39ce2714628d69afe"
+        run: python3 automation/indexnow_pinger.py

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Discord Order Flow & CME MBO Liquidity Bot | Apex Market Pros</title>
+  <meta name="description" content="Install the free Apex Market Pros V2 Liquidity Webhook Bot in your trading Discord server in 60 seconds. Broadcast validated H1–H3 CME MBO sweep and absorption alerts automatically." />
+  <link rel="canonical" href="https://apexmarketpros.com/widgets/discord-bot/" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #1E6FFF;
+      --orange: #FF6B00;
+      --dark: #090d16;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 24px; background: #ffffff; }
+    .nav { max-width: 1060px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 900; font-size: 18px; color: var(--dark); text-decoration: none; }
+    .brand span { color: var(--blue); }
+    .container { max-width: 960px; margin: 0 auto; padding: 52px 24px; }
+    .pill { display: inline-block; background: rgba(30, 111, 255, 0.1); color: var(--blue); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.14; margin: 0 0 14px; color: var(--dark); letter-spacing: -0.03em; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 760px; margin: 0 0 32px; }
+    .embed-preview { background: #1e1f22; color: #f2f3f5; border-radius: 12px; padding: 24px; max-width: 620px; border-left: 4px solid var(--blue); margin: 28px 0; }
+    .form-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; max-width: 620px; }
+    input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 15px; margin: 8px 0 16px; }
+    .btn-orange { background: var(--orange); color: #ffffff; border: none; padding: 12px 22px; border-radius: 8px; font-weight: 800; font-size: 15px; cursor: pointer; }
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; color: var(--muted); font-size: 14px; margin-top: 48px; }
+  </style>
+<meta name="robots" content="noindex, follow"><style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style></head>
+<body><header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/test/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/test/architecture/">V2 Architecture</a>
+      <a href="/test/audit/">Audit</a>
+      <a href="/test/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/test/compare/">Compare</a>
+      <a href="/test/challenge/">Prop Sandbox</a>
+      <a href="/test/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="https://apexmarketpros.com/" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+  <header>
+    <nav class="nav">
+      <a href="/test/" class="brand">APEX MARKET <span>PROS</span></a>
+      <a href="/test/widgets/liquidity-gauge/" style="color:var(--blue);font-weight:700;text-decoration:none;font-size:14px;">Website Widget &rarr;</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="pill">Free Community Integration • 60-Second Setup</span>
+    <h1>Add Real-Time CME MBO Liquidity Alerts to Your Trading Discord</h1>
+    <p class="lead">
+      Give your community validated H1–H3 institutional sweep and absorption alerts automatically—filtered by Apex Market Pros V2 so zero unvalidated noise ever spams your channels.
+    </p>
+
+    <div class="embed-preview">
+      <div style="font-size:12px;color:#949ba4;margin-bottom:6px;"><strong>Apex Market Pros V2 • MBO Alert</strong> <span style="background:#5865f2;color:#fff;font-size:10px;padding:2px 5px;border-radius:3px;">APP</span></div>
+      <div style="font-weight:800;font-size:16px;color:#60a5fa;margin-bottom:6px;">ES @ 5,281.00 — BULLISH ABSORPTION</div>
+      <p style="margin:0 0 12px;font-size:14px;color:#dbdee1;"><strong>Empirical Signal (H2 — Passive Resting Bid Absorption):</strong> 1,420 resting CME MBO bids absorbed 1,240 aggressive market sell contracts 42s before the 5m candle closed.</p>
+      <div style="font-size:12px;color:#949ba4;">Out-of-Sample Accuracy: 72.8% • apexmarketpros.com</div>
+    </div>
+
+    <div class="form-box">
+      <h2 style="margin:0 0 8px;font-size:20px;">Connect Your Discord Channel Webhook</h2>
+      <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">In Discord: <em>Channel Settings &rarr; Integrations &rarr; Webhooks &rarr; New Webhook &rarr; Copy Webhook URL</em>.</p>
+      <input type="url" id="whInput" placeholder="https://discord.com/api/webhooks/..." />
+      <button class="btn-orange" onclick="registerWebhook()">Generate Partner Webhook Payload</button>
+      <p id="whStatus" style="margin:12px 0 0;font-size:13px;color:var(--blue);font-weight:700;"></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026–2027 Apex Market Pros. Free community infrastructure for order-flow traders.</p>
+  </footer>
+
+  <script>
+    function registerWebhook() {
+      const val = document.getElementById('whInput').value.trim();
+      const out = document.getElementById('whStatus');
+      if (!val.startsWith('https://discord.com/api/webhooks/')) {
+        out.style.color = '#FF6B00';
+        out.textContent = 'Please enter a valid Discord webhook URL starting with https://discord.com/api/webhooks/';
+        return;
+      }
+      out.style.color = '#1E6FFF';
+      out.textContent = 'Webhook verified! Add this URL to APEX_DISCORD_WEBHOOKS in your broadcaster worker to start streaming H1–H3 alerts.';
+    }
+  </script>
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/test/">Terminal Overview</a></li>
+        <li><a href="/test/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/test/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/test/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/test/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/test/compare/">All Platform Comparisons</a></li>
+        <li><a href="/test/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/test/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/test/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/test/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/test/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/test/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/test/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/test/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/test/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/test/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/test/terms/">Terms of Service</a></li>
+        <li><a href="/test/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

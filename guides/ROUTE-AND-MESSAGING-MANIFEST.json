@@ -1,0 +1,189 @@
+{
+  "brand": "Apex Market Pros V2",
+  "domain": "https://apexmarketpros.com",
+  "core_thesis": "Empirical quantitative decision-support built on falsifiable hypotheses (H1–H6), zero weight for unvalidated signals, append-only raw data primitives, and strict isolation from production.",
+  "design_tokens": {
+    "background": "#ffffff",
+    "dark_surface": "#090d16",
+    "royal_blue": "#1E6FFF",
+    "electric_orange": "#FF6B00"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "category": "Core Hub",
+      "title": "Apex Market Pros | Institutional Order Flow & Empirical Quantitative Trading",
+      "h1": "Retail traders have been lied to. Candlesticks are late.",
+      "primary_cta": "Start for Free — Continue with Google or Email (No Credit Card)",
+      "secondary_cta": "Explore Empirical V2 Architecture"
+    },
+    {
+      "path": "/architecture/",
+      "category": "Quantitative Methodology",
+      "title": "Apex Market Pros V2 Architecture | Falsifiable Hypotheses (H1–H6) & MBO Data",
+      "h1": "Empirical Quantitative Decision-Support Built on Append-Only Raw Data",
+      "primary_cta": "Inspect Live H1–H6 Audit Ledger",
+      "secondary_cta": "Launch Browser WebGL Terminal"
+    },
+    {
+      "path": "/audit/",
+      "category": "E-E-A-T Trust Ledger",
+      "title": "Live Signal Accuracy Audit & Hypothesis Ledger (72.4% Accurate) | Apex Market Pros",
+      "h1": "Public Empirical Accuracy Audit: Zero Cherry-Picked Screenshots",
+      "primary_cta": "Verify H1–H3 Production Signals Live",
+      "secondary_cta": "Read Weekly Retail Trap Report"
+    },
+    {
+      "path": "/challenge/",
+      "category": "Interactive Acquisition Funnel",
+      "title": "10-Day Prop Firm Order Flow Challenge Sandbox & Verified Scorecard | Apex Market Pros",
+      "h1": "Pass Your Prop Evaluation Using Real-Time CME MBO Instead of Lagging Candles",
+      "primary_cta": "Start 10-Day MBO Simulation",
+      "secondary_cta": "Calculate Trailing Drawdown Survival"
+    },
+    {
+      "path": "/quiz/",
+      "category": "Interactive Acquisition Funnel",
+      "title": "60-Second Order Flow & Prop Firm Execution Diagnostic | Apex Market Pros",
+      "h1": "Why Are Lagging Candles Costing Your Entries?",
+      "primary_cta": "Load Prescribed V2 Workspace Free",
+      "secondary_cta": "Try 10-Day Prop Sandbox"
+    },
+    {
+      "path": "/compare/",
+      "category": "Switching Buyers",
+      "title": "Apex Market Pros vs Bookmap, Sierra Chart & TradingView (2027 Comparison)",
+      "h1": "Institutional Order Flow Without Desktop Bloat or Hidden Exchange Fees",
+      "primary_cta": "Switch to Browser-Native WebGL Free",
+      "secondary_cta": "Compare vs. Bookmap Global+"
+    },
+    {
+      "path": "/compare/apex-vs-bookmap/",
+      "category": "Switching Buyers",
+      "title": "Apex Market Pros vs Bookmap Global+ (2027 Liquidity Heatmap & MBO Comparison)",
+      "h1": "Real-Time MBO Liquidity Heatmaps Without Desktop Memory Bloat",
+      "primary_cta": "Test Browser Heatmap Free",
+      "secondary_cta": "Compare vs. Sierra Chart"
+    },
+    {
+      "path": "/compare/apex-vs-sierra-chart/",
+      "category": "Switching Buyers",
+      "title": "Apex Market Pros vs Sierra Chart (2027 WebGL Footprint & SuperDOM Comparison)",
+      "h1": "Sierra Chart Footprint Precision Without Windows VPS Overhead",
+      "primary_cta": "Open WebGL Footprint Free",
+      "secondary_cta": "Explore V2 Architecture"
+    },
+    {
+      "path": "/markets/es-futures/",
+      "category": "Asset Hub",
+      "title": "ES Futures Live Order Flow & CME MBO Liquidity Heatmap | Apex Market Pros",
+      "h1": "Institutional Order Flow Analytics for E-mini S&P 500 (ES)",
+      "primary_cta": "Open Live ES SuperDOM & Footprint",
+      "secondary_cta": "Check ES Tick & Margin Math"
+    },
+    {
+      "path": "/markets/nq-futures/",
+      "category": "Asset Hub",
+      "title": "NQ Futures Live Order Flow & Thin-Book Sweep Detection | Apex Market Pros",
+      "h1": "Institutional Order Flow Analytics for E-mini Nasdaq-100 (NQ)",
+      "primary_cta": "Open Live NQ SuperDOM & Footprint",
+      "secondary_cta": "View ES/NQ Lead-Lag Audit"
+    },
+    {
+      "path": "/options/0dte-spx-flow/",
+      "category": "Cross-Market Hub",
+      "title": "0DTE SPX & SPY Live Options Flow, Dealer Gamma (GEX) & ES Lead-Lag | Apex Market Pros",
+      "h1": "0DTE SPX & SPY Options Flow Synced With Real-Time CME ES Order Books",
+      "primary_cta": "Explore Live 0DTE Flow Free",
+      "secondary_cta": "Inspect ES MBO Liquidity"
+    },
+    {
+      "path": "/learn/cme-mbo-order-flow/",
+      "category": "Educational Playbook",
+      "title": "What Is CME Market-By-Order (MBO) Data? Institutional Order Flow Guide | Apex Market Pros",
+      "h1": "What Is CME Market-By-Order (MBO) Data—and Why Candlesticks Lag Behind It",
+      "primary_cta": "Explore Live ES MBO Order Flow",
+      "secondary_cta": "Read Footprint Imbalance Guide"
+    },
+    {
+      "path": "/learn/footprint-imbalance/",
+      "category": "Educational Playbook",
+      "title": "How to Read Institutional Footprint Charts & Diagonal Imbalances | Apex Market Pros",
+      "h1": "How to Read Institutional Footprint Charts & Stacked Imbalances",
+      "primary_cta": "See Browser WebGL Footprint Charts",
+      "secondary_cta": "Take 60-Second Execution Quiz"
+    },
+    {
+      "path": "/research/weekly-liquidity-report/",
+      "category": "Digital PR & Research",
+      "title": "Weekly Retail Trap Report: CME ES & NQ MBO Absorption Audit | Apex Market Pros",
+      "h1": "Weekly Empirical Liquidity Report: Where Lagging Candles Trapped Retail",
+      "primary_cta": "Cite This Week's Audited Dataset",
+      "secondary_cta": "Explore Live Terminal Free"
+    },
+    {
+      "path": "/tools/futures-tick-calculator/",
+      "category": "Free Link-Magnet Utility",
+      "title": "CME Futures Tick Value, Margin & Position Size Calculator | Apex Market Pros",
+      "h1": "CME Futures Tick Value & Position Sizing Calculator",
+      "primary_cta": "Simulate Prop Firm Trailing Drawdown",
+      "secondary_cta": "Launch Free Order Flow Terminal"
+    },
+    {
+      "path": "/tools/prop-firm-drawdown-simulator/",
+      "category": "Free Link-Magnet Utility",
+      "title": "Prop Firm Trailing Drawdown & Risk-of-Ruin Simulator | Apex Market Pros",
+      "h1": "Prop Firm Trailing Drawdown & Risk-of-Ruin Simulator",
+      "primary_cta": "Test Your Size in the 10-Day Sandbox",
+      "secondary_cta": "Calculate Exact Tick Values"
+    },
+    {
+      "path": "/tools/market-hours/",
+      "category": "Free Link-Magnet Utility",
+      "title": "CME Globex Trading Hours & Institutional Liquidity Session Clock | Apex Market Pros",
+      "h1": "Live CME Globex Session & Institutional Liquidity Sweep Clock",
+      "primary_cta": "Trade the RTH Open With Live MBO",
+      "secondary_cta": "View H1–H3 Sweep Windows"
+    },
+    {
+      "path": "/widgets/liquidity-gauge/",
+      "category": "Viral Embed Widget",
+      "title": "Free Embeddable CME ES & NQ Resting Liquidity Skew Widget | Apex Market Pros",
+      "h1": "Embed Real-Time CME Order-Book Skew on Your Blog or Dashboard",
+      "primary_cta": "Copy Iframe Embed Code",
+      "secondary_cta": "Install Free Discord Webhook Bot"
+    },
+    {
+      "path": "/widgets/discord-bot/",
+      "category": "Community Distribution",
+      "title": "Free Discord Order Flow & CME MBO Liquidity Bot | Apex Market Pros",
+      "h1": "Add Real-Time CME MBO Liquidity Alerts to Your Trading Discord",
+      "primary_cta": "Connect Your Discord Webhook Free",
+      "secondary_cta": "Embed Live Website Liquidity Gauge"
+    },
+    {
+      "path": "/risk-disclosure/",
+      "category": "YMYL Compliance",
+      "title": "CFTC & CME Futures Risk Disclosure | Apex Market Pros",
+      "h1": "CFTC Rule 4.41 & Futures Risk Disclosure",
+      "primary_cta": "Return to Apex Market Pros",
+      "secondary_cta": "View Live Accuracy Audit"
+    },
+    {
+      "path": "/terms/",
+      "category": "YMYL Compliance",
+      "title": "Terms of Service | Apex Market Pros",
+      "h1": "Terms of Service",
+      "primary_cta": "Return to Apex Market Pros",
+      "secondary_cta": "Read Risk Disclosure"
+    },
+    {
+      "path": "/privacy/",
+      "category": "YMYL Compliance",
+      "title": "Privacy Policy | Apex Market Pros",
+      "h1": "Privacy Policy",
+      "primary_cta": "Return to Apex Market Pros",
+      "secondary_cta": "Read Terms of Service"
+    }
+  ]
+}

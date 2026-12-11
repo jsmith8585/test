@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Market Pros vs TradingView, Bookmap & Sierra Chart (2027 Comparison)</title>
+  <meta name="description" content="Compare Apex Market Pros V2 against Bookmap, Sierra Chart, and TradingView. See why browser-native WebGL order flow, CME MBO depth, and empirical quantitative validation outperform legacy desktop terminals." />
+  <link rel="canonical" href="https://apexmarketpros.com/compare/" />
+  <meta property="og:title" content="Apex Market Pros vs Bookmap, Sierra Chart & TradingView" />
+  <meta property="og:description" content="Institutional CME order flow and empirical quantitative analytics without Windows VPS fees or desktop bloat." />
+  <meta property="og:url" content="https://apexmarketpros.com/compare/" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #0e131c;
+      --surface-alt: #131a26;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00e599;
+      --warn: #f59e0b;
+      --no: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      background: rgba(7, 9, 14, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn-cta {
+      background: var(--accent);
+      color: #04130d !important;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 0 40px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+    th, td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .highlight-col {
+      background: rgba(0, 229, 153, 0.05);
+      border-left: 1px solid rgba(0, 229, 153, 0.25);
+      border-right: 1px solid rgba(0, 229, 153, 0.25);
+    }
+    .yes { color: var(--accent); font-weight: 700; }
+    .partial { color: var(--warn); font-weight: 600; }
+    .no { color: var(--no); font-weight: 600; }
+    .cta-banner {
+      margin-top: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+<meta name="robots" content="noindex, follow"><style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style></head>
+<body><header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/test/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/test/architecture/">V2 Architecture</a>
+      <a href="/test/audit/">Audit</a>
+      <a href="/test/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/test/compare/">Compare</a>
+      <a href="/test/challenge/">Prop Sandbox</a>
+      <a href="/test/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="https://apexmarketpros.com/" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+  <header>
+    <nav class="nav" aria-label="Primary Navigation">
+      <a href="/test/" class="brand">APEX MARKET <span>PROS</span></a>
+      <div class="nav-links">
+        <a href="/test/architecture/">V2 Architecture</a>
+        <a href="/test/compare/">Compare Platforms</a>
+        <a href="/test/tools/futures-tick-calculator/">Free Tools</a>
+        <a href="/test/#start" class="btn-cta">Start for Free</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Institutional Order Flow Without Desktop Bloat or Hidden Exchange Fees</h1>
+    <p class="lead">
+      See how Apex Market Pros V2 stacks up against legacy desktop order-flow platforms and retail candlestick charting tools across data depth, validation rigor, and total cost of ownership.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability / Architecture</th>
+            <th class="highlight-col">Apex Market Pros V2</th>
+            <th>Bookmap Global+</th>
+            <th>Sierra Chart (Pkg 11/12)</th>
+            <th>TradingView Pro+</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Browser-Native WebGL Terminal (Mac/Win/Linux)</strong></td>
+            <td class="highlight-col yes">Yes (Zero Install)</td>
+            <td class="no">No (Heavy Java Desktop)</td>
+            <td class="no">No (Windows Only / VPS)</td>
+            <td class="yes">Yes</td>
+          </tr>
+          <tr>
+            <td><strong>True CME Market-By-Order (MBO) Queue Depth</strong></td>
+            <td class="highlight-col yes">Included</td>
+            <td class="partial">Requires Paid Add-ons</td>
+            <td class="yes">Included (Complex Setup)</td>
+            <td class="no">No (Aggregated L1/L2)</td>
+          </tr>
+          <tr>
+            <td><strong>Empirical Hypothesis Validation (H1–H6)</strong></td>
+            <td class="highlight-col yes">Yes (Zero-Weight Gating)</td>
+            <td class="no">No</td>
+            <td class="no">No (Manual C++ Coding)</td>
+            <td class="no">No (Unverified Pine Scripts)</td>
+          </tr>
+          <tr>
+            <td><strong>Append-Only Raw Data Primitives</strong></td>
+            <td class="highlight-col yes">Yes (Immutable Logs)</td>
+            <td class="partial">Session-Limited</td>
+            <td class="yes">Local Disk Files</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td><strong>Institutional Footprint &amp; SuperDOM</strong></td>
+            <td class="highlight-col yes">Built-In</td>
+            <td class="partial">Add-on Required</td>
+            <td class="yes">Built-In</td>
+            <td class="partial">Basic Volume Footprint</td>
+          </tr>
+          <tr>
+            <td><strong>Free Tier Available</strong></td>
+            <td class="highlight-col yes">Yes (No Credit Card)</td>
+            <td class="partial">Delayed Only</td>
+            <td class="no">14-Day Trial Only</td>
+            <td class="partial">Limited Delayed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="cta-banner">
+      <div>
+        <h2 style="margin:0 0 8px;font-size:24px;">Stop Trading Lagging Candlesticks</h2>
+        <p style="margin:0;color:var(--muted);">Launch the browser-native Apex Market Pros V2 order-flow workspace in seconds.</p>
+      </div>
+      <a href="/test/#start" class="btn-cta" style="text-decoration:none;font-size:15px;padding:12px 24px;">Start for Free &rarr;</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026–2027 Apex Market Pros. Institutional Order Flow &amp; Empirical Quantitative Analytics.</p>
+  </footer>
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/test/">Terminal Overview</a></li>
+        <li><a href="/test/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/test/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/test/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/test/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/test/compare/">All Platform Comparisons</a></li>
+        <li><a href="/test/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/test/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/test/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/test/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/test/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/test/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/test/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/test/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/test/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/test/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/test/terms/">Terms of Service</a></li>
+        <li><a href="/test/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

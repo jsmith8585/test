@@ -1,0 +1,159 @@
+<!-- Apex Market Pros V2: In-App 30% Recurring Affiliate & Scorecard Referral Drawer -->
+<div id="amp-affiliate-drawer-root">
+  <style>
+    .amp-aff-trigger {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9990;
+      background: #090d16;
+      color: #ffffff;
+      border: 1px solid #1E6FFF;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(9, 13, 22, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .amp-aff-trigger span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF6B00;
+    }
+    .amp-aff-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.65);
+      z-index: 9998;
+      backdrop-filter: blur(3px);
+    }
+    .amp-aff-drawer {
+      position: fixed;
+      top: 0;
+      right: -440px;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: #090d16;
+      color: #f8fafc;
+      border-left: 1px solid #1e293b;
+      z-index: 9999;
+      padding: 28px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: right 0.25s ease;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+    .amp-aff-drawer.open { right: 0; }
+    .amp-aff-badge {
+      display: inline-block;
+      background: rgba(255, 107, 0, 0.16);
+      color: #FF6B00;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .amp-aff-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .amp-aff-input {
+      width: 100%;
+      background: #020617;
+      color: #60a5fa;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      margin: 8px 0 12px;
+      box-sizing: border-box;
+    }
+    .amp-aff-btn {
+      width: 100%;
+      background: #1E6FFF;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .amp-aff-btn.orange { background: #FF6B00; margin-top: 8px; }
+  </style>
+
+  <button class="amp-aff-trigger" onclick="toggleAmpAffiliateDrawer(true)" type="button">
+    <span class="dot"></span> Earn 30% Recurring
+  </button>
+
+  <div class="amp-aff-overlay" id="ampAffOverlay" onclick="toggleAmpAffiliateDrawer(false)"></div>
+
+  <aside class="amp-aff-drawer" id="ampAffDrawer" aria-label="Affiliate and Replay Referral Drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="amp-aff-badge">Partner Flywheel • 30% Recurring</span>
+      <button onclick="toggleAmpAffiliateDrawer(false)" style="background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <h2 style="margin:6px 0 8px;font-size:22px;color:#ffffff;">Share Apex V2 &amp; Earn 30% Recurring</h2>
+    <p style="margin:0;font-size:14px;color:#94a3b8;line-height:1.5;">
+      Earn <strong>30% recurring commission</strong> for the lifetime of every trader who upgrades to Pro or Pro+ through your vanity referral path—no query parameters required.
+    </p>
+
+    <div class="amp-aff-card">
+      <label for="ampRefHandle" style="font-size:11px;font-weight:800;text-transform:uppercase;color:#94a3b8;">Customize Your Vanity Handle</label>
+      <input id="ampRefHandle" class="amp-aff-input" style="color:#ffffff;" type="text" value="desk-alpha" oninput="updateAmpRefLink()" placeholder="your-handle" />
+
+      <label for="ampRefUrl" style="font-size:11px;font-weight:800;text-transform:uppercase;color:#94a3b8;">Your Clean Vanity Referral Link</label>
+      <input id="ampRefUrl" class="amp-aff-input" type="text" readonly value="https://apexmarketpros.com/vip/desk-alpha" />
+
+      <button class="amp-aff-btn" id="copyRefBtn" onclick="copyAmpRefUrl()" type="button">Copy Referral Link</button>
+    </div>
+
+    <div class="amp-aff-card">
+      <div style="font-size:12px;font-weight:800;color:#ffffff;margin-bottom:6px;">1-Click Social Post (X / Discord)</div>
+      <textarea id="ampSocialCopy" rows="4" style="width:100%;background:#020617;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:10px;font-size:12px;box-sizing:border-box;">Candlesticks are late. I switched to Apex Market Pros V2 for browser-native 120 FPS CME MBO order flow and empirically gated sweep/absorption alerts (H1–H3). Try the free terminal: https://apexmarketpros.com/vip/desk-alpha</textarea>
+      <button class="amp-aff-btn orange" id="copySocialBtn" onclick="copyAmpSocialText()" type="button">Copy Social Post + Link</button>
+    </div>
+  </aside>
+
+  <script>
+    function toggleAmpAffiliateDrawer(open) {
+      document.getElementById('ampAffDrawer').classList.toggle('open', open);
+      document.getElementById('ampAffOverlay').style.display = open ? 'block' : 'none';
+    }
+    function updateAmpRefLink() {
+      const raw = document.getElementById('ampRefHandle').value || 'trader';
+      const slug = raw.toLowerCase().replace(/[^a-z0-9-_]/g, '').slice(0, 24) || 'trader';
+      const url = `https://apexmarketpros.com/vip/${slug}`;
+      document.getElementById('ampRefUrl').value = url;
+      document.getElementById('ampSocialCopy').value = `Candlesticks are late. I switched to Apex Market Pros V2 for browser-native 120 FPS CME MBO order flow and empirically gated sweep/absorption alerts (H1–H3). Try the free terminal: ${url}`;
+    }
+    function copyAmpRefUrl() {
+      navigator.clipboard.writeText(document.getElementById('ampRefUrl').value);
+      const btn = document.getElementById('copyRefBtn');
+      btn.textContent = 'Copied Vanity Link!';
+      setTimeout(() => { btn.textContent = 'Copy Referral Link'; }, 2000);
+    }
+    function copyAmpSocialText() {
+      navigator.clipboard.writeText(document.getElementById('ampSocialCopy').value);
+      const btn = document.getElementById('copySocialBtn');
+      btn.textContent = 'Copied Post to Clipboard!';
+      setTimeout(() => { btn.textContent = 'Copy Social Post + Link'; }, 2000);
+    }
+  </script>
+</div>

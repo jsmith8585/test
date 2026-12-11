@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CME Futures Tick Value & Prop Firm Drawdown Calculator | Apex Market Pros</title>
+  <meta name="description" content="Free CME futures tick calculator and prop firm trailing drawdown survival simulator for ES, NQ, MES, MNQ, CL, and GC. Calculate exact dollar risk per tick and see why order flow beats lagging candlesticks." />
+  <link rel="canonical" href="https://apexmarketpros.com/tools/futures-tick-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CME Futures Tick & Prop Firm Risk Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "url": "https://apexmarketpros.com/tools/futures-tick-calculator/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "provider": { "@type": "Organization", "name": "Apex Market Pros", "url": "https://apexmarketpros.com/" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #0e131c;
+      --surface-alt: #131a26;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00e599;
+      --danger: #ff4d6d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      background: rgba(7, 9, 14, 0.92);
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .btn-cta {
+      background: var(--accent);
+      color: #04130d;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      margin: 0 0 36px;
+      max-width: 760px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    select, input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-label { color: var(--muted); font-size: 14px; }
+    .metric-val { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .metric-val.warn { color: var(--danger); }
+    .callout {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(0, 229, 153, 0.08);
+      border: 1px solid rgba(0, 229, 153, 0.25);
+      font-size: 14px;
+      color: #d1fae5;
+    }
+  </style>
+<meta name="robots" content="noindex, follow"><style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style></head>
+<body><header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/test/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/test/architecture/">V2 Architecture</a>
+      <a href="/test/audit/">Audit</a>
+      <a href="/test/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/test/compare/">Compare</a>
+      <a href="/test/challenge/">Prop Sandbox</a>
+      <a href="/test/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="https://apexmarketpros.com/" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+  <header>
+    <nav class="nav">
+      <a href="/test/" class="brand">APEX MARKET <span>PROS</span></a>
+      <a href="/test/#start" class="btn-cta">See Real-Time MBO Order Flow</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>CME Futures Tick &amp; Prop Firm Drawdown Calculator</h1>
+    <p class="lead">
+      Calculate exact position risk, tick values, and trailing drawdown survival across ES, NQ, MES, MNQ, CL, and GC—and see how tighter order-flow entries protect prop firm accounts compared to lagging candlestick stops.
+    </p>
+
+    <div class="calc-grid">
+      <section class="panel" aria-label="Calculator Inputs">
+        <label for="contract">CME Futures Contract</label>
+        <select id="contract">
+          <option value="12.50|0.25">ES (E-mini S&amp;P 500) — $12.50 / tick (0.25)</option>
+          <option value="5.00|0.25">NQ (E-mini Nasdaq-100) — $5.00 / tick (0.25)</option>
+          <option value="1.25|0.25">MES (Micro E-mini S&amp;P 500) — $1.25 / tick (0.25)</option>
+          <option value="0.50|0.25">MNQ (Micro E-mini Nasdaq-100) — $0.50 / tick (0.25)</option>
+          <option value="10.00|0.01">CL (Crude Oil) — $10.00 / tick (0.01)</option>
+          <option value="10.00|0.10">GC (Gold Futures) — $10.00 / tick (0.10)</option>
+        </select>
+
+        <label for="contracts">Number of Contracts</label>
+        <input type="number" id="contracts" value="2" min="1" max="500" />
+
+        <label for="stopTicks">Stop-Loss Distance (Ticks)</label>
+        <input type="number" id="stopTicks" value="12" min="1" max="1000" />
+
+        <label for="drawdown">Prop Firm Max Trailing Drawdown ($)</label>
+        <input type="number" id="drawdown" value="2500" min="100" step="100" />
+      </section>
+
+      <section class="panel" aria-label="Calculated Output">
+        <div class="metric-row">
+          <span class="metric-label">Dollar Value per Tick (Total Position)</span>
+          <span class="metric-val" id="outTickVal">$25.00</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Points / Price Movement</span>
+          <span class="metric-val" id="outPoints">3.00 pts</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Total Dollar Risk per Trade</span>
+          <span class="metric-val warn" id="outRisk">$300.00</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Consecutive Losses Before Account Breach</span>
+          <span class="metric-val" id="outRunway">8 trades</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">% of Max Drawdown Risked per Trade</span>
+          <span class="metric-val" id="outPct">12.0%</span>
+        </div>
+
+        <div class="callout">
+          <strong>Why Order Flow Matters:</strong> Waiting for a 5-minute candlestick close often adds 8–16 ticks of slippage to your stop. Entering off resting CME MBO liquidity cuts stop distance in half and doubles your prop firm survival runway.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function recalc() {
+      const [tickVal, tickSize] = document.getElementById('contract').value.split('|').map(Number);
+      const qty = Math.max(1, Number(document.getElementById('contracts').value) || 1);
+      const ticks = Math.max(1, Number(document.getElementById('stopTicks').value) || 1);
+      const dd = Math.max(100, Number(document.getElementById('drawdown').value) || 2500);
+
+      const totalTickVal = tickVal * qty;
+      const totalRisk = totalTickVal * ticks;
+      const points = (ticks * tickSize).toFixed(2);
+      const runway = Math.floor(dd / totalRisk);
+      const pct = ((totalRisk / dd) * 100).toFixed(1);
+
+      document.getElementById('outTickVal').textContent = '$' + totalTickVal.toFixed(2);
+      document.getElementById('outPoints').textContent = points + ' pts';
+      document.getElementById('outRisk').textContent = '$' + totalRisk.toFixed(2);
+      document.getElementById('outRunway').textContent = runway + ' trades';
+      document.getElementById('outPct').textContent = pct + '%';
+    }
+
+    ['contract', 'contracts', 'stopTicks', 'drawdown'].forEach(id => {
+      document.getElementById(id).addEventListener('input', recalc);
+    });
+    recalc();
+  </script>
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/test/">Terminal Overview</a></li>
+        <li><a href="/test/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/test/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/test/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/test/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/test/compare/">All Platform Comparisons</a></li>
+        <li><a href="/test/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/test/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/test/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/test/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/test/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/test/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/test/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/test/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/test/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/test/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/test/terms/">Terms of Service</a></li>
+        <li><a href="/test/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Flow Trader Archetype & Prop Firm Diagnostic Quiz | Apex Market Pros</title>
+  <meta name="description" content="Take our 60-second order flow diagnostic to uncover why lagging candlesticks breach trailing prop-firm drawdowns and get your customized CME MBO execution prescription." />
+  <meta name="keywords" content="trading archetype quiz, why do I fail prop firm challenges, order flow trading diagnostic, CME MBO execution test, Apex Market Pros" />
+  <link rel="canonical" href="https://apexmarketpros.com/quiz/" />
+  <meta property="og:title" content="60-Second Order Flow & Prop Firm Diagnostic | Apex Market Pros" />
+  <meta property="og:description" content="Diagnose your execution blind spots and get a tailored CME Market-By-Order workflow in 4 quick questions." />
+  <meta property="og:url" content="https://apexmarketpros.com/quiz/" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #1E6FFF;
+      --orange: #FF6B00;
+      --dark: #090d16;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      background: #ffffff;
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .brand span { color: var(--blue); }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(30, 111, 255, 0.1);
+      color: var(--blue);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.14;
+      margin: 0 0 14px;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 32px;
+    }
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(9, 13, 22, 0.06);
+    }
+    .prog-bar-bg {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .prog-bar-fill {
+      background: var(--blue);
+      height: 100%;
+      width: 25%;
+      transition: width 0.3s ease;
+    }
+    .q-step {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .q-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      margin: 0 0 20px;
+    }
+    .opt-list {
+      display: grid;
+      gap: 12px;
+    }
+    .opt-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--blue);
+      background: rgba(30, 111, 255, 0.04);
+    }
+    .result-box {
+      display: none;
+      background: var(--dark);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 34px;
+    }
+    .res-badge {
+      display: inline-block;
+      background: rgba(255, 107, 0, 0.2);
+      color: #FF6B00;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .result-box h2 {
+      font-size: 28px;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+    .rx-panel {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 22px 0;
+    }
+    .rx-panel h3 {
+      margin: 0 0 8px;
+      color: #60a5fa;
+      font-size: 16px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #ffffff;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 15px;
+      margin-right: 12px;
+    }
+    .reset-link {
+      background: transparent;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 48px;
+    }
+  </style>
+<meta name="robots" content="noindex, follow"><style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style></head>
+<body><header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/test/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/test/architecture/">V2 Architecture</a>
+      <a href="/test/audit/">Audit</a>
+      <a href="/test/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/test/compare/">Compare</a>
+      <a href="/test/challenge/">Prop Sandbox</a>
+      <a href="/test/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="https://apexmarketpros.com/" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+  <header>
+    <nav class="nav">
+      <a href="/test/" class="brand">APEX MARKET <span>PROS</span></a>
+      <a href="/test/challenge/" style="color:var(--blue);font-weight:700;text-decoration:none;font-size:14px;">Prop Sandbox &rarr;</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="pill">60-Second Execution Diagnostic</span>
+    <h1>Why Are Lagging Candles Costing Your Entries?</h1>
+    <p class="lead">Answer 4 quick questions to identify your execution blind spot and generate a custom Apex Market Pros V2 order-flow layout.</p>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="prog-bar-bg"><div class="prog-bar-fill" id="progBar"></div></div>
+      <div class="q-step" id="qStep">Question 1 of 4</div>
+      <h2 class="q-title" id="qTitle">What is your primary chart trigger when entering ES or NQ?</h2>
+      <div class="opt-list" id="optList"></div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <span class="res-badge" id="resArchetype">DIAGNOSIS COMPLETE</span>
+      <h2 id="resTitle">The Late-Candle Breakout Chaser</h2>
+      <p id="resDesc" style="color:#cbd5e1;font-size:16px;"></p>
+      <div class="rx-panel">
+        <h3 id="rxTitle">Your Prescribed Apex V2 Workspace</h3>
+        <p id="rxBody" style="margin:0;color:#cbd5e1;font-size:14px;"></p>
+      </div>
+      <a href="/test/#start" class="cta-btn">Load This Layout Free &rarr;</a>
+      <button class="reset-link" onclick="restartQuiz()">Retake Diagnostic</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026–2027 Apex Market Pros. Empirical Quantitative Decision-Support.</p>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        q: "What is your primary trigger when entering an ES or NQ trade?",
+        opts: [
+          { text: "Waiting for a 1-min or 5-min candlestick to close above/below a level", tag: "chaser" },
+          { text: "Watching RSI, MACD, or VWAP indicator crossovers", tag: "lagger" },
+          { text: "Reading Level-2 DOM or Footprint volume imbalances", tag: "orderflow" }
+        ]
+      },
+      {
+        q: "How often do you get stopped out right before price reverses in your direction?",
+        opts: [
+          { text: "Constantly — my stops get swept at session highs/lows", tag: "chaser" },
+          { text: "Frequently during the 9:30 AM ET open or macro news", tag: "lagger" },
+          { text: "Rarely, but my desktop platform lags or is hard to configure", tag: "orderflow" }
+        ]
+      },
+      {
+        q: "What is your biggest hurdle with prop-firm evaluations?",
+        opts: [
+          { text: "Wide 15–25 tick stop losses eating into trailing drawdown", tag: "chaser" },
+          { text: "Overtrading choppy midday ranges with false signals", tag: "lagger" },
+          { text: "Paying high monthly fees for MBO feeds and Windows VPS servers", tag: "orderflow" }
+        ]
+      },
+      {
+        q: "Which capability would immediately improve your win rate?",
+        opts: [
+          { text: "Seeing resting institutional limit walls before a breakout fails", tag: "chaser" },
+          { text: "Filtering out unvalidated signals with strict statistical gates", tag: "lagger" },
+          { text: "Browser-native WebGL SuperDOM + Footprint with zero setup", tag: "orderflow" }
+        ]
+      }
+    ];
+
+    const profiles = {
+      chaser: {
+        badge: "ARCHETYPE 01 • BREAKOUT TRAP",
+        title: "The Late-Candle Breakout Chaser",
+        desc: "By the time a 5-minute candlestick closes outside range, institutions have already absorbed the sweep and are reversing price against retail momentum.",
+        rxTitle: "Prescription: SuperDOM + H2 Passive Absorption Alerts",
+        rxBody: "Switch from closed-candle triggers to Apex V2 Pro Mode. Use the CME MBO SuperDOM to spot 1,000+ lot resting bid/ask walls and enter with tight 4-to-6 tick stops."
+      },
+      lagger: {
+        badge: "ARCHETYPE 02 • INDICATOR OVERLOAD",
+        title: "The Lagging Oscillator Trader",
+        desc: "Derivative indicators (MACD, RSI, moving averages) are calculated from past candle closes, leaving you 30 to 90 seconds behind real-time order book shifts.",
+        rxTitle: "Prescription: Quant Mode + H1–H3 Gated Signals (0% Noise)",
+        rxBody: "Strip away unvalidated indicators. Apex V2 assigns 0% weight to unverified signals and surfaces only empirically validated H1 sweep exhaustion and H3 book skew events."
+      },
+      orderflow: {
+        badge: "ARCHETYPE 03 • MICROSTRUCTURE SPECIALIST",
+        title: "The Order-Flow Native Trader",
+        desc: "You already understand that liquidity moves price, but legacy desktop tools like Sierra Chart or Bookmap slow down your workflow with add-on fees and VPS overhead.",
+        rxTitle: "Prescription: Browser-Native WebGL Footprint + MBO Terminal",
+        rxBody: "Deploy Apex V2 in Quant Mode for 120 FPS WebGL footprint clusters, append-only MBO integrity, and zero desktop configuration."
+      }
+    };
+
+    let idx = 0;
+    let scores = { chaser: 0, lagger: 0, orderflow: 0 };
+
+    function renderQuestion() {
+      const item = questions[idx];
+      document.getElementById('qStep').textContent = `Question ${idx + 1} of ${questions.length}`;
+      document.getElementById('qTitle').textContent = item.q;
+      document.getElementById('progBar').style.width = `${((idx + 1) / questions.length) * 100}%`;
+
+      const list = document.getElementById('optList');
+      list.innerHTML = '';
+      item.opts.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = o.text;
+        btn.onclick = () => selectOption(o.tag);
+        list.appendChild(btn);
+      });
+    }
+
+    function selectOption(tag) {
+      scores[tag]++;
+      idx++;
+      if (idx < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quizCard').style.display = 'none';
+      const winner = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+      const p = profiles[winner];
+      document.getElementById('resArchetype').textContent = p.badge;
+      document.getElementById('resTitle').textContent = p.title;
+      document.getElementById('resDesc').textContent = p.desc;
+      document.getElementById('rxTitle').textContent = p.rxTitle;
+      document.getElementById('rxBody').textContent = p.rxBody;
+      document.getElementById('resultBox').style.display = 'block';
+    }
+
+    function restartQuiz() {
+      idx = 0;
+      scores = { chaser: 0, lagger: 0, orderflow: 0 };
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('quizCard').style.display = 'block';
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/test/">Terminal Overview</a></li>
+        <li><a href="/test/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/test/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/test/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/test/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/test/compare/">All Platform Comparisons</a></li>
+        <li><a href="/test/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/test/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/test/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/test/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/test/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/test/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/test/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/test/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/test/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/test/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/test/terms/">Terms of Service</a></li>
+        <li><a href="/test/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

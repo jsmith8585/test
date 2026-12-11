@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prop Firm Trailing Drawdown &amp; Risk-of-Ruin Simulator | Apex Market Pros</title>
+  <meta name="description" content="Calculate your exact survival odds on Topstep, Apex Trader Funding, and FTMO evaluations. Compare wide 20-tick lagging candlestick stops against tight 6-tick CME MBO order-flow stops." />
+  <meta name="keywords" content="prop firm trailing drawdown calculator, Apex Trader Funding drawdown calculator, Topstep risk of ruin simulator, futures prop firm position sizing, CME MBO stop loss calculator, Apex Market Pros" />
+  <link rel="canonical" href="https://apexmarketpros.com/tools/prop-firm-drawdown-simulator/" />
+  <meta property="og:title" content="Prop Firm Trailing Drawdown & Risk-of-Ruin Simulator | Apex Market Pros" />
+  <meta property="og:description" content="Simulate how many consecutive losses your $50K, $100K, or $150K prop evaluation can survive with tight MBO entries vs. lagging candlestick stops." />
+  <meta property="og:url" content="https://apexmarketpros.com/tools/prop-firm-drawdown-simulator/" />
+  <meta property="og:image" content="https://apexmarketpros.com/og-challenge.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Prop Firm Trailing Drawdown & Risk-of-Ruin Simulator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "url": "https://apexmarketpros.com/tools/prop-firm-drawdown-simulator/",
+        "description": "Interactive futures prop-firm trailing drawdown and risk-of-ruin calculator comparing lagging candlestick stop sizes against CME Market-By-Order (MBO) liquidity entries.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "provider": { "@type": "Organization", "name": "Apex Market Pros", "url": "https://apexmarketpros.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does intraday trailing drawdown blow prop-firm accounts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Intraday trailing drawdown tracks unrealized peak equity tick-by-tick. Entering late after a 5-minute candlestick closes forces wide 18-to-25 tick stops that consume 25% to 40% of your entire drawdown buffer in a single trade."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many contracts should I trade on a $50K futures prop evaluation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With a standard $2,500 trailing drawdown on a $50K account, risking no more than $150 to $250 per trade (e.g., 1 to 2 E-mini ES contracts with a 6-tick MBO stop, or 5 to 10 Micro MES contracts) gives you a 10-to-16 trade survival buffer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #1E6FFF;
+      --orange: #FF6B00;
+      --dark: #090d16;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 24px; background: #ffffff; position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 900; font-size: 18px; color: var(--dark); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--blue); }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; font-weight: 600; }
+    .btn-orange { background: var(--orange); color: #ffffff !important; padding: 9px 18px; border-radius: 6px; font-weight: 700 !important; text-decoration: none; display: inline-block; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
+    .pill { display: inline-block; background: rgba(30, 111, 255, 0.1); color: var(--blue); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+    h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; color: var(--dark); letter-spacing: -0.03em; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 800px; margin: 0 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+    label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+    select, input { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 15px; margin-bottom: 16px; background: #ffffff; color: var(--text); }
+    .results-dark { background: var(--dark); color: #f8fafc; border-radius: 16px; padding: 28px; border: 1px solid #1e293b; }
+    .comp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+    .stat-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; }
+    .stat-box.highlight { border-color: var(--blue); }
+    .stat-box.warn { border-color: var(--orange); }
+    .stat-box span { display: block; font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
+    .stat-box strong { display: block; font-size: 24px; margin-top: 4px; color: #ffffff; }
+    .stat-box small { display: block; font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    footer { border-top: 1px solid var(--border); padding: 36px 24px; text-align: center; color: var(--muted); font-size: 14px; margin-top: 48px; }
+  </style>
+<meta name="robots" content="noindex, follow"><style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style></head>
+<body><header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/test/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/test/architecture/">V2 Architecture</a>
+      <a href="/test/audit/">Audit</a>
+      <a href="/test/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/test/compare/">Compare</a>
+      <a href="/test/challenge/">Prop Sandbox</a>
+      <a href="/test/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="https://apexmarketpros.com/" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+  <header>
+    <nav class="nav">
+      <a href="/test/" class="brand">APEX MARKET <span>PROS</span></a>
+      <div class="nav-links">
+        <a href="/test/tools/futures-tick-calculator/">Tick Calculator</a>
+        <a href="/test/tools/market-hours/">CME Hours</a>
+        <a href="/test/challenge/">10-Day Sandbox</a>
+        <a href="/test/#start" class="btn-orange">Start for Free</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="pill">Prop Firm Risk Engine • Topstep / Apex / FTMO</span>
+    <h1>Prop Firm Trailing Drawdown &amp; Risk-of-Ruin Simulator</h1>
+    <p class="lead">
+      Calculate how many consecutive losing trades your evaluation can survive—and see why entering on real-time CME MBO liquidity walls doubles your drawdown survival buffer compared to lagging candlestick entries.
+    </p>
+
+    <div class="calc-grid">
+      <section class="panel" aria-label="Account & Contract Inputs">
+        <label for="accountPreset">Prop Account Tier &amp; Trailing Drawdown</label>
+        <select id="accountPreset" onchange="computeDrawdown()">
+          <option value="50000|2500|3000">$50K Evaluation — $2,500 Drawdown / $3,000 Target</option>
+          <option value="100000|3000|6000">$100K Evaluation — $3,000 Drawdown / $6,000 Target</option>
+          <option value="150000|5000|9000">$150K Evaluation — $5,000 Drawdown / $9,000 Target</option>
+        </select>
+
+        <label for="instrumentSpec">CME Futures Contract</label>
+        <select id="instrumentSpec" onchange="computeDrawdown()">
+          <option value="12.50|ES">E-mini S&amp;P 500 (ES) — $12.50 / tick</option>
+          <option value="5.00|NQ">E-mini Nasdaq-100 (NQ) — $5.00 / tick</option>
+          <option value="1.25|MES">Micro E-mini S&amp;P (MES) — $1.25 / tick</option>
+          <option value="0.50|MNQ">Micro E-mini Nasdaq (MNQ) — $0.50 / tick</option>
+          <option value="10.00|CL">Crude Oil (CL) — $10.00 / tick</option>
+          <option value="10.00|GC">Gold (GC) — $10.00 / tick</option>
+        </select>
+
+        <label for="contracts">Position Size (Contracts)</label>
+        <input type="number" id="contracts" value="2" min="1" max="50" oninput="computeDrawdown()" />
+
+        <label for="mboTicks">Apex V2 MBO Liquidity Stop (Ticks)</label>
+        <input type="number" id="mboTicks" value="6" min="1" max="100" oninput="computeDrawdown()" />
+
+        <label for="candleTicks">Lagging 5-Min Candlestick Stop (Ticks)</label>
+        <input type="number" id="candleTicks" value="20" min="1" max="150" oninput="computeDrawdown()" />
+      </section>
+
+      <section class="results-dark" aria-label="Drawdown Survival Comparison">
+        <div style="font-size:12px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Drawdown Survival Audit</div>
+        <h2 style="margin:4px 0 8px;font-size:22px;color:#ffffff;" id="summaryHeading">$2,500 Max Trailing Drawdown Buffer</h2>
+        <p style="margin:0;font-size:14px;color:#cbd5e1;" id="summarySub">Comparing 2 ES contracts across MBO entries vs. closed-candle breakouts.</p>
+
+        <div class="comp-row">
+          <div class="stat-box highlight">
+            <span>Apex MBO Risk / Trade</span>
+            <strong id="mboDollar" style="color:#60a5fa;">$150.00</strong>
+            <small id="mboPct">6.0% of Drawdown</small>
+          </div>
+          <div class="stat-box warn">
+            <span>Candle Stop Risk / Trade</span>
+            <strong id="candleDollar" style="color:#FF6B00;">$500.00</strong>
+            <small id="candlePct">20.0% of Drawdown</small>
+          </div>
+          <div class="stat-box highlight">
+            <span>MBO Losses Before Ruin</span>
+            <strong id="mboBuffer" style="color:#34d399;">16 Trades</strong>
+            <small>High drawdown resilience</small>
+          </div>
+          <div class="stat-box warn">
+            <span>Candle Losses Before Ruin</span>
+            <strong id="candleBuffer">5 Trades</strong>
+            <small>High breach probability</small>
+          </div>
+        </div>
+
+        <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:16px;margin-top:16px;">
+          <div style="font-size:13px;font-weight:800;color:#ffffff;margin-bottom:4px;">Empirical Takeaway</div>
+          <p style="margin:0;font-size:13px;color:#94a3b8;" id="takeawayText">
+            Entering at resting CME MBO liquidity walls gives you 3.2x more consecutive loss buffer than waiting for a 5-minute candlestick close.
+          </p>
+        </div>
+
+        <div style="margin-top:20px;">
+          <a href="/test/challenge/" class="btn-orange" style="padding:12px 22px;font-size:15px;">Test This Size in the 10-Day Sandbox &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026–2027 Apex Market Pros. Educational position-sizing &amp; risk-management calculator.</p>
+  </footer>
+
+  <script>
+    function computeDrawdown() {
+      const [, dd, target] = document.getElementById('accountPreset').value.split('|').map(Number);
+      const [tickValStr, sym] = document.getElementById('instrumentSpec').value.split('|');
+      const tickVal = parseFloat(tickValStr);
+      const qty = Math.max(1, parseInt(document.getElementById('contracts').value || '1', 10));
+      const mboT = Math.max(1, parseInt(document.getElementById('mboTicks').value || '6', 10));
+      const cdlT = Math.max(1, parseInt(document.getElementById('candleTicks').value || '20', 10));
+
+      const mboRisk = qty * mboT * tickVal;
+      const cdlRisk = qty * cdlT * tickVal;
+      const mboLosses = Math.floor(dd / mboRisk);
+      const cdlLosses = Math.floor(dd / cdlRisk);
+      const ratio = (cdlRisk / mboRisk).toFixed(1);
+
+      document.getElementById('summaryHeading').textContent = `$${dd.toLocaleString()} Max Trailing Drawdown Buffer`;
+      document.getElementById('summarySub').textContent = `Comparing ${qty} ${sym} contract${qty > 1 ? 's' : ''} across MBO entries vs. closed-candle breakouts.`;
+      document.getElementById('mboDollar').textContent = `$${mboRisk.toFixed(2)}`;
+      document.getElementById('mboPct').textContent = `${((mboRisk / dd) * 100).toFixed(1)}% of Drawdown`;
+      document.getElementById('candleDollar').textContent = `$${cdlRisk.toFixed(2)}`;
+      document.getElementById('candlePct').textContent = `${((cdlRisk / dd) * 100).toFixed(1)}% of Drawdown`;
+      document.getElementById('mboBuffer').textContent = `${mboLosses} Trades`;
+      document.getElementById('candleBuffer').textContent = `${cdlLosses} Trades`;
+      document.getElementById('takeawayText').textContent = `Entering at resting CME MBO liquidity walls gives you ${ratio}x more consecutive loss buffer than waiting for a 5-minute candlestick close.`;
+    }
+    computeDrawdown();
+  </script>
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/test/">Terminal Overview</a></li>
+        <li><a href="/test/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/test/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/test/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/test/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/test/compare/">All Platform Comparisons</a></li>
+        <li><a href="/test/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/test/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/test/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/test/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/test/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/test/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/test/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/test/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/test/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/test/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/test/terms/">Terms of Service</a></li>
+        <li><a href="/test/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

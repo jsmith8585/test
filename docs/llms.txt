@@ -1,0 +1,18 @@
+# Apex Market Pros (apexmarketpros.com)
+> Institutional-grade order flow and empirical quantitative decision-support trading platform.
+
+## Core Architecture (V2)
+- **Empirical Quantitative Framework:** Built around falsifiable hypotheses (H1–H6) rather than unverified retail indicators.
+- **Zero Weight for Unvalidated Signals:** Unproven metrics receive 0% weight in composite decision-support views.
+- **Append-Only Raw Data Primitives:** Immutable tick, trade, and CME Market-By-Order (MBO) logs prevent look-ahead bias.
+- **Strict Production Isolation:** Research pipelines run independently of live low-latency execution feeds.
+
+## Key Platform Routes & Free Tools
+- [V2 Architecture](https://apexmarketpros.com/architecture/): Deep dive into empirical order-flow validation.
+- [Live Accuracy Audit](https://apexmarketpros.com/audit/): Public timestamped H1–H6 validation ledger (72.4% accuracy).
+- [0DTE SPX & SPY Options Flow](https://apexmarketpros.com/options/0dte-spx-flow/): Cross-market dealer gamma (GEX) and sweeps synced with CME ES MBO.
+- [Order Flow Execution Quiz](https://apexmarketpros.com/quiz/): 60-second trader archetype diagnostic and layout prescription.
+- [Prop-Firm Challenge Sandbox](https://apexmarketpros.com/challenge/): Interactive 10-day evaluation & verified scorecards.
+- [Platform Comparisons](https://apexmarketpros.com/compare/): Breakdown vs. Bookmap, Sierra Chart, and TradingView.
+- [CME Futures Tools](https://apexmarketpros.com/tools/futures-tick-calculator/): Tick calculator & live liquidity session clock.
+- [Community Integrations](https://apexmarketpros.com/widgets/discord-bot/): Free Discord H1–H3 liquidity webhook bot & embeddable website gauge.

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is CME Market-By-Order (MBO) Data? Institutional Order Flow Guide | Apex Market Pros</title>
+  <meta name="description" content="Learn how CME Market-By-Order (MBO) Level-3 data exposes individual resting limit orders, queue position, and institutional iceberg reloads before retail candlesticks close." />
+  <link rel="canonical" href="https://apexmarketpros.com/learn/cme-mbo-order-flow/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What Is CME Market-By-Order (MBO) Data and Why Candlesticks Lag Behind It",
+    "author": { "@type": "Organization", "name": "Apex Market Pros" },
+    "publisher": { "@type": "Organization", "name": "Apex Market Pros", "url": "https://apexmarketpros.com/" },
+    "mainEntityOfPage": "https://apexmarketpros.com/learn/cme-mbo-order-flow/"
+  }
+  </script>
+  <style>
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#ffffff;color:#0f172a;line-height:1.7}
+    .wrap{max-width:860px;margin:0 auto;padding:52px 24px}
+    .pill{display:inline-block;background:rgba(30,111,255,0.1);color:#1E6FFF;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase}
+    h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:12px 0 16px;color:#090d16}
+    h2{font-size:25px;margin:36px 0 12px;color:#090d16}
+    p{color:#475569;font-size:16px}
+    .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin:28px 0}
+    .cta{display:inline-block;background:#FF6B00;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:700;margin-top:10px}
+  </style>
+<meta name="robots" content="noindex, follow"><style>
+  .amp-global-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .amp-nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .amp-brand {
+    font-weight: 900;
+    font-size: 19px;
+    color: #090d16;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .amp-brand span { color: #1E6FFF; }
+  .amp-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .amp-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .amp-nav-links a:hover { color: #090d16; }
+  .amp-nav-cta {
+    background: #FF6B00;
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+
+  .amp-global-footer {
+    background: #090d16;
+    color: #94a3b8;
+    padding: 64px 24px 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-top: 1px solid #1e293b;
+  }
+  .amp-footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .amp-footer-col h4 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px;
+  }
+  .amp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .amp-footer-col li { margin-bottom: 9px; }
+  .amp-footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .amp-footer-col a:hover { color: #ffffff; }
+  .amp-compliance {
+    max-width: 1160px;
+    margin: 28px auto 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+  }
+</style></head>
+<body><header class="amp-global-header">
+  <nav class="amp-nav-inner" aria-label="Global Navigation">
+    <a href="/test/" class="amp-brand">APEX MARKET <span>PROS</span></a>
+    <div class="amp-nav-links">
+      <a href="/test/architecture/">V2 Architecture</a>
+      <a href="/test/audit/">Audit</a>
+      <a href="/test/markets/es-futures/">ES &amp; NQ Markets</a>
+      <a href="/test/compare/">Compare</a>
+      <a href="/test/challenge/">Prop Sandbox</a>
+      <a href="/test/learn/cme-mbo-order-flow/">Learn</a>
+      <a href="https://apexmarketpros.com/" class="amp-nav-cta">Start for Free</a>
+    </div>
+  </nav>
+</header>
+  <main class="wrap">
+    <span class="pill">Order Flow Playbook • Level-3 Microstructure</span>
+    <h1>What Is CME Market-By-Order (MBO) Data—and Why Candlesticks Lag Behind It</h1>
+    <p>Standard retail charting platforms only show aggregated Level-1 or Level-2 price snapshots—or worse, delayed OHLC candlesticks drawn after transactions have already finished. <strong>CME Market-By-Order (MBO)</strong> is the granular Level-3 order-book feed broadcast directly by the CME Globex matching engine.</p>
+
+    <h2>Level-2 Aggregated Depth vs. Level-3 MBO</h2>
+    <div class="box">
+      <p style="margin:0;"><strong>Aggregated Level-2:</strong> Shows that 450 contracts are resting at ES 5,285.00, hiding whether that size belongs to one institutional liquidity provider or 450 individual 1-lot retail orders.</p>
+      <p style="margin:12px 0 0;"><strong>CME MBO Level-3:</strong> Exposes every individual order ID, exact queue position, order modification, cancellation, and iceberg reload in real time.</p>
+    </div>
+
+    <h2>How Apex Market Pros V2 Turns MBO Into Validated Signals</h2>
+    <p>Raw MBO streams generate millions of messages per hour. Rather than flooding your screen with unverified visual noise, Apex Market Pros V2 ingests MBO events into append-only raw data primitives and tests specific structural patterns—such as <strong>H1 (Aggressive Sweep Exhaustion)</strong> and <strong>H2 (Passive Bid/Ask Absorption)</strong>—assigning strictly 0% weight to unvalidated signals.</p>
+
+    <a href="/test/markets/es-futures/" class="cta">Explore Live ES MBO Order Flow &rarr;</a>
+  </main>
+<footer class="amp-global-footer">
+  <div class="amp-footer-grid">
+    <div class="amp-footer-col">
+      <h4>Platform &amp; Research</h4>
+      <ul>
+        <li><a href="/test/">Terminal Overview</a></li>
+        <li><a href="/test/architecture/">V2 Quantitative Architecture</a></li>
+        <li><a href="/test/audit/">Live Accuracy Audit (H1–H6)</a></li>
+        <li><a href="/test/research/weekly-liquidity-report/">Weekly Retail Trap Report</a></li>
+        <li><a href="/test/challenge/">Prop-Firm Challenge Sandbox</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Compare Platforms</h4>
+      <ul>
+        <li><a href="/test/compare/">All Platform Comparisons</a></li>
+        <li><a href="/test/compare/apex-vs-bookmap/">Apex vs. Bookmap Global+</a></li>
+        <li><a href="/test/compare/apex-vs-sierra-chart/">Apex vs. Sierra Chart</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Markets &amp; Free Tools</h4>
+      <ul>
+        <li><a href="/test/markets/es-futures/">E-mini S&amp;P 500 (ES) Order Flow</a></li>
+        <li><a href="/test/markets/nq-futures/">E-mini Nasdaq-100 (NQ) Order Flow</a></li>
+        <li><a href="/test/tools/futures-tick-calculator/">Futures Tick &amp; Drawdown Calculator</a></li>
+        <li><a href="/test/tools/market-hours/">CME Session &amp; Liquidity Clock</a></li>
+        <li><a href="/test/widgets/liquidity-gauge/">Embeddable Liquidity Widget</a></li>
+      </ul>
+    </div>
+    <div class="amp-footer-col">
+      <h4>Education &amp; Compliance</h4>
+      <ul>
+        <li><a href="/test/learn/cme-mbo-order-flow/">What Is CME Market-By-Order (MBO)?</a></li>
+        <li><a href="/test/learn/footprint-imbalance/">How to Read Footprint Imbalances</a></li>
+        <li><a href="/test/risk-disclosure/">CFTC Risk Disclosure</a></li>
+        <li><a href="/test/terms/">Terms of Service</a></li>
+        <li><a href="/test/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="amp-compliance">
+    <p><strong>CFTC &amp; CME Market Data Risk Disclosure:</strong> Futures and options trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one’s financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past or empirical historical accuracy (including H1–H6 validation logs) is not necessarily indicative of future results. CME Group, CME Globex, and E-mini are trademarks of Chicago Mercantile Exchange Inc.</p>
+    <p>&copy; 2026–2027 Apex Market Pros, LLC. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
