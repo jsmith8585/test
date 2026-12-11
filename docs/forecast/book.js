@@ -2,7 +2,7 @@ const bookKey='apex-coinbase-book-v1';
 async function updateBook(bars){
  const log=JSON.parse(localStorage.getItem(bookKey)||'[]');
  for(const x of log){
-  if(x.actual==null && bars.has(x.start)) x.actual=sign(bars.get(x.start));
+  if(bars.has(x.start)) x.actual=sign(bars.get(x.start));
  }
  localStorage.setItem(bookKey,JSON.stringify(log));
  const done=log.filter(x=>x.signal && x.actual!=null);
