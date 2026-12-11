@@ -1,0 +1,33 @@
+name: Verify Apex public services
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/verify-apex.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify production responses
+        shell: python
+        run: |
+          import json, urllib.request, urllib.error
+          from urllib.parse import urlsplit
+          for path in ['https://www.apexmarketpros.com/', 'https://apexmarketpros.com/robots.txt','https://apexmarketpros.com/llms.txt','https://apexmarketpros.com/api/lab/ledger','https://apexmarketpros.com/api/apex-calls?symbol=ES','https://apexmarketpros.com/api/apex-calls?symbol=NQ','https://apexmarketpros.com/api/founding-spots','https://apexmarketpros.com/api/vote']:
+              try:
+                  req=urllib.request.Request(path,headers={'User-Agent':'Apex-Public-Release-Check/1'})
+                  with urllib.request.urlopen(req,timeout=12) as response:
+                      print(path, response.status, response.geturl(), response.headers.get_content_type())
+                      if '/api/' in path:
+                          obj=json.load(response)
+                          print('fields',list(obj)[:30])
+                          if 'calls?' in path:
+                              print('tracked',obj.get('tracked'),'records',len(obj.get('calls',[])))
+                          if 'founding-spots' in path:
+                              print({k:obj.get(k) for k in ['open','totalSpots','claimedSpots','remainingSpots','degraded']})
+                          if 'lab/ledger' in path:
+                              for k in ['tradeRead','tradeReads','reads','totals']:
+                                  if k in obj: print(k,str(obj[k])[:2400])
+              except (OSError, ValueError) as err:
+                  print(path, 'unavailable',str(err)[:180])
