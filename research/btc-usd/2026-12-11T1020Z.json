@@ -1,0 +1,14 @@
+{
+  "instrument": "Coinbase Exchange BTC-USD spot",
+  "issued_at": "2026-12-11T10:17:05Z",
+  "target_open": "2026-12-11T10:20:00Z",
+  "target_close": "2026-12-11T10:25:00Z",
+  "forecast": "close below open",
+  "source_close": 46904,
+  "rule": "Use the direction of the last completed 5-minute candle at issue time; flat outcomes miss.",
+  "replay": {
+    "correct": 149,
+    "baseline_always_up_correct": 173,
+    "total": 347
+  }
+}
