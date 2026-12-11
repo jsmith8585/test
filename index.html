@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX ALERT COMMAND</title>
+<style>
+  :root{
+    --bg:#050510; --panel:#0c0c1a; --panel2:#101024; --border:#1e1e3a;
+    --text:#c8c8e8; --muted:#66668c; --up:#00e5ff; --dn:#ff2a4a;
+    --warn:#ffb020; --gold:#ffd54f; --grid:#15152a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13px;height:100vh;overflow:hidden}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
+  .brand{font-size:16px;font-weight:bold;letter-spacing:3px;color:#eef}
+  .brand span{color:var(--up)}
+  .status{display:flex;gap:18px;align-items:center;font-size:11px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .live{background:var(--up);box-shadow:0 0 8px var(--up);animation:pulse 2s infinite}
+  .dead{background:var(--dn)}
+  @keyframes pulse{50%{opacity:.4}}
+  .grid{display:grid;grid-template-columns:260px 1fr 300px;height:calc(100vh - 51px)}
+  .col{overflow-y:auto;padding:12px}
+  .col::-webkit-scrollbar{width:6px}
+  .col::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+  h2{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:4px 0 10px;font-weight:600}
+  .mid{border-left:1px solid var(--border);border-right:1px solid var(--border);background:var(--panel)}
+  /* direction gauge */
+  .gauge{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
+  .gauge .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .pbar{height:26px;background:linear-gradient(90deg,var(--dn),#333 45%,#333 55%,var(--up));border-radius:13px;position:relative;margin:10px 0 6px;overflow:hidden}
+  .pneedle{position:absolute;top:-3px;width:3px;height:32px;background:#fff;box-shadow:0 0 6px #fff;transition:left .5s}
+  .pval{font-size:26px;font-weight:bold;text-align:center}
+  .subrow{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+  /* metric tiles */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .tile{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px}
+  .tile .k{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .tile .v{font-size:18px;font-weight:bold;margin-top:3px}
+  /* feed */
+  .feed-item{background:var(--panel2);border:1px solid var(--border);border-left-width:3px;border-radius:6px;padding:8px 10px;margin-bottom:6px;animation:slide .3s ease}
+  @keyframes slide{from{opacity:0;transform:translateY(-6px)}}
+  .feed-item .h{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px}
+  .feed-item .kind{font-weight:bold;letter-spacing:.5px}
+  .feed-item .t{color:var(--muted)}
+  .feed-item .msg{font-size:12px;color:var(--text);line-height:1.35}
+  /* category pills */
+  .cats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+  .pill{font-size:10px;padding:3px 9px;border-radius:11px;border:1px solid var(--border);cursor:pointer;color:var(--muted);user-select:none}
+  .pill.on{background:var(--up);color:#000;border-color:var(--up);font-weight:bold}
+  .counter{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .counter .n{font-weight:bold;font-size:15px}
+  .muted{color:var(--muted)}
+  .macro{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--grid);font-size:12px}
+  .flash{animation:fl .8s}
+  @keyframes fl{0%{background:var(--gold)}100%{}}
+  .cfgbar{padding:8px 16px;background:var(--panel);border-top:1px solid var(--border);font-size:11px;color:var(--muted);display:flex;gap:16px;align-items:center}
+  input[type=text]{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:5px;font-family:inherit;font-size:11px;width:340px}
+  button{background:var(--up);color:#000;border:none;padding:5px 14px;border-radius:5px;font-family:inherit;font-weight:bold;cursor:pointer;font-size:11px}
+  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">APEX <span>ALERT COMMAND</span></div>
+    <div class="status">
+      <span><span class="dot dead" id="connDot"></span><span id="connTxt">disconnected</span></span>
+      <span class="muted">alerts today: <b id="totalCount" style="color:var(--text)">0</b></span>
+      <span class="muted" id="clock">--:--:--</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: live metrics -->
+    <div class="col">
+      <h2>Direction Engine</h2>
+      <div class="gauge">
+        <div class="lbl">1-minute P(up)</div>
+        <div class="pval" id="pupVal">50%</div>
+        <div class="pbar"><div class="pneedle" id="needle" style="left:50%"></div></div>
+        <div class="subrow"><span>imb <b id="imbV" style="color:var(--text)">--</b></span><span>delta <b id="dzV" style="color:var(--text)">--</b></span><span>drift <b id="drV" style="color:var(--text)">--</b></span></div>
+      </div>
+
+      <h2>Live Microstructure</h2>
+      <div class="tiles">
+        <div class="tile"><div class="k">5s Delta</div><div class="v" id="deltaV">$0</div></div>
+        <div class="tile"><div class="k">Spread</div><div class="v" id="spreadV">-- bps</div></div>
+        <div class="tile"><div class="k">Book Imb</div><div class="v" id="imbTile">0.00</div></div>
+        <div class="tile"><div class="k">Price z</div><div class="v" id="zTile">0.0</div></div>
+      </div>
+
+      <h2>Macro Context</h2>
+      <div id="macroBox">
+        <div class="macro"><span>DXY</span><span id="mDXY" class="muted">--</span></div>
+        <div class="macro"><span>USDJPY</span><span id="mJPY" class="muted">--</span></div>
+        <div class="macro"><span>VIX</span><span id="mVIX" class="muted">--</span></div>
+        <div class="macro"><span>SPX corr</span><span id="mCORR" class="muted">--</span></div>
+      </div>
+
+      <h2>COT — Spec Net</h2>
+      <div id="cotBox"><div class="muted" style="font-size:11px">awaiting Friday report…</div></div>
+    </div>
+
+    <!-- MIDDLE: alert feed -->
+    <div class="col mid">
+      <h2>Live Alert Feed</h2>
+      <div class="cats" id="cats"></div>
+      <div id="feed"></div>
+    </div>
+
+    <!-- RIGHT: counts by type -->
+    <div class="col">
+      <h2>Signal Counts (session)</h2>
+      <div id="counters"></div>
+    </div>
+  </div>
+
+  <div class="cfgbar">
+    <span>WS source</span>
+    <input type="text" id="wsUrl" value="ws://localhost:8765" />
+    <button onclick="connect()">Connect</button>
+    <button class="ghost" onclick="demo()">Demo Mode</button>
+    <button class="ghost" onclick="clearFeed()">Clear</button>
+    <span id="cfgNote" class="muted"></span>
+  </div>
+
+<script>
+// ---- category colors ----
+const CATS = {
+  DELTA_WHALE:'#00e5ff', WALL_BID:'#26ff8a', WALL_ASK:'#ff2a4a', DISLOCATION:'#ffd54f',
+  ABSORPTION:'#ab47bc', CASCADE:'#ff5722', LIQUIDATION:'#ff2a4a', LIQ_CASCADE:'#ff1744',
+  SPREAD:'#ffb020', IMBALANCE:'#00bcd4', FUNDING:'#e91e63', COT:'#9ccc65',
+  TRUMP:'#ff9100', NEWS:'#42a5f5', FEED_STALE:'#ff1744',
+  RSI:'#4dd0e1', COMBO:'#26ff8a', TRIPLE:'#ffd54f', EMA:'#7c9cff', GOLDEN:'#ffd54f',
+  DIVERGENCE:'#ba68c8', STOCH:'#4dd0e1', TREND:'#7c9cff', ATH:'#26ff8a',
+  ANOMALY:'#ff5722', MACRO:'#ffb020', SFP:'#26ff8a', SWEEP:'#26ff8a',
+  SESSION:'#7c9cff', SQUEEZE:'#ffd54f', SUPERTREND:'#00e5ff', VWAP:'#ffd54f',
+  ENGULF:'#ba68c8', STREAK:'#4dd0e1', GAP:'#ff9100', DEFAULT:'#66668c'
+};
+function catOf(kind){
+  const u=kind.toUpperCase();
+  for(const k in CATS){ if(u.startsWith(k)) return k; }
+  return 'DEFAULT';
+}
+const counts={}, disabled=new Set();
+let total=0, ws=null, demoTimer=null;
+
+function pill(cat){
+  const p=document.createElement('span');
+  p.className='pill on'; p.textContent=cat; p.dataset.cat=cat;
+  p.onclick=()=>{ p.classList.toggle('on');
+    if(p.classList.contains('on')) disabled.delete(cat); else disabled.add(cat);
+    render(); };
+  return p;
+}
+const seenCats=new Set(); const allAlerts=[];
+function ensurePill(cat){ if(!seenCats.has(cat)){ seenCats.add(cat); document.getElementById('cats').appendChild(pill(cat)); } }
+
+function addAlert(kind,msg,ts){
+  const cat=catOf(kind);
+  ensurePill(cat);
+  allAlerts.unshift({kind,msg,ts:ts||Date.now(),cat});
+  if(allAlerts.length>400) allAlerts.pop();
+  counts[cat]=(counts[cat]||0)+1; total++;
+  document.getElementById('totalCount').textContent=total;
+  render(); renderCounts();
+}
+
+function render(){
+  const feed=document.getElementById('feed'); feed.innerHTML='';
+  for(const a of allAlerts){
+    if(disabled.has(a.cat)) continue;
+    const c=CATS[a.cat]||CATS.DEFAULT;
+    const d=document.createElement('div');
+    d.className='feed-item'; d.style.borderLeftColor=c;
+    const time=new Date(a.ts).toLocaleTimeString();
+    d.innerHTML=`<div class="h"><span class="kind" style="color:${c}">${a.kind}</span><span class="t">${time}</span></div><div class="msg">${a.msg}</div>`;
+    feed.appendChild(d);
+  }
+}
+function renderCounts(){
+  const box=document.getElementById('counters'); box.innerHTML='';
+  Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([cat,n])=>{
+    const c=CATS[cat]||CATS.DEFAULT;
+    const d=document.createElement('div'); d.className='counter';
+    d.innerHTML=`<span style="color:${c}">${cat}</span><span class="n">${n}</span>`;
+    box.appendChild(d);
+  });
+}
+
+// ---- live metric updates (from special "metric" messages) ----
+function applyMetric(m){
+  if('p_up' in m){
+    const p=Math.round(m.p_up*100);
+    document.getElementById('pupVal').textContent=p+'%';
+    document.getElementById('needle').style.left=p+'%';
+    document.getElementById('pupVal').style.color=p>55?'var(--up)':p<45?'var(--dn)':'var(--text)';
+  }
+  if('imb' in m){document.getElementById('imbV').textContent=m.imb.toFixed(2);document.getElementById('imbTile').textContent=m.imb.toFixed(2);}
+  if('dz' in m)document.getElementById('dzV').textContent=m.dz.toFixed(2);
+  if('drift' in m)document.getElementById('drV').textContent=m.drift.toFixed(2);
+  if('delta' in m){const e=document.getElementById('deltaV');e.textContent=(m.delta>=0?'+$':'-$')+Math.abs(m.delta).toLocaleString();e.style.color=m.delta>=0?'var(--up)':'var(--dn)';}
+  if('spread' in m)document.getElementById('spreadV').textContent=m.spread.toFixed(1)+' bps';
+  if('price_z' in m){const e=document.getElementById('zTile');e.textContent=m.price_z.toFixed(1);e.style.color=Math.abs(m.price_z)>2?'var(--warn)':'var(--text)';}
+  if('dxy' in m)document.getElementById('mDXY').textContent=m.dxy;
+  if('jpy' in m)document.getElementById('mJPY').textContent=m.jpy;
+  if('vix' in m)document.getElementById('mVIX').textContent=m.vix;
+  if('corr' in m)document.getElementById('mCORR').textContent=m.corr;
+}
+
+function connect(){
+  const url=document.getElementById('wsUrl').value;
+  if(demoTimer){clearInterval(demoTimer);demoTimer=null;}
+  try{ ws=new WebSocket(url); }catch(e){ setConn(false,'bad url'); return; }
+  ws.onopen=()=>setConn(true,'connected '+url);
+  ws.onclose=()=>setConn(false,'disconnected');
+  ws.onerror=()=>setConn(false,'error — is the bridge running?');
+  ws.onmessage=(ev)=>{
+    try{ const d=JSON.parse(ev.data);
+      if(d.type==='metric') applyMetric(d);
+      else addAlert(d.kind||'ALERT', d.msg||ev.data, d.ts);
+    }catch{ // plain text line "[HH:MM:SS] KIND: msg"
+      const m=String(ev.data).match(/\]\s*([A-Z_]+):\s*(.*)/);
+      if(m) addAlert(m[1],m[2]); else addAlert('LOG',ev.data);
+    }
+  };
+}
+function setConn(ok,txt){
+  document.getElementById('connDot').className='dot '+(ok?'live':'dead');
+  document.getElementById('connTxt').textContent=ok?'live':'offline';
+  document.getElementById('cfgNote').textContent=txt||'';
+}
+function clearFeed(){allAlerts.length=0;for(const k in counts)delete counts[k];total=0;document.getElementById('totalCount').textContent=0;render();renderCounts();}
+
+// ---- demo mode: synthesizes plausible alerts + metrics ----
+function demo(){
+  if(demoTimer){clearInterval(demoTimer);demoTimer=null;setConn(false,'demo stopped');return;}
+  setConn(true,'DEMO MODE — synthetic data');
+  document.getElementById('connTxt').textContent='demo';
+  const samples=[
+    ['DELTA_WHALE','UP 5s taker delta $412,000 (z=+3.4)'],
+    ['WALL_ASK','88.20 resting above mid at 63,540.00 (12bps, z=3.8) — snipe ~63,533.6'],
+    ['LIQUIDATION','single LONGS liquidated: $340,000 @ 63,210.00'],
+    ['LIQ_CASCADE','$1,240,000 LONGS liquidated in 10s — cascade in progress'],
+    ['ABSORPTION','$210,000 sold into book, price only -0.8bps — bids ABSORBING (bullish)'],
+    ['SFP','LIQUIDITY SWEEP LOW: stops run below 62,900, closed back above (bullish SFP)'],
+    ['TRIPLE','*** TRIPLE CONFIRM LONG (RSI+MACD+BB) ***'],
+    ['GOLDEN','*** GOLDEN CROSS (SMA50 > SMA200) ***'],
+    ['DIVERGENCE','BULLISH DIVERGENCE (momentum turning before price)'],
+    ['TRUMP','Just spoke with President Xi. Big things happening for our Country!'],
+    ['COT','BITCOIN (as of 06/30/26): spec net -4,631 (L 25,481 / S 30,112)'],
+    ['FUNDING','rate +0.0620% — longs paying shorts (crowded LONG)'],
+    ['SQUEEZE','*** SQUEEZE FIRED UP: 8 bars compressed, range broken ***'],
+    ['ANOMALY','vol z=3.6 range z=3.1 UP'],
+  ];
+  let mid=63400;
+  demoTimer=setInterval(()=>{
+    if(Math.random()<0.5){const s=samples[Math.floor(Math.random()*samples.length)];addAlert(s[0],s[1]);}
+    mid+=(Math.random()-0.5)*40;
+    applyMetric({p_up:0.5+0.4*Math.sin(Date.now()/9000),imb:(Math.random()-0.5)*1.2,
+      dz:(Math.random()-0.5)*2,drift:(Math.random()-0.5)*1.5,
+      delta:Math.round((Math.random()-0.5)*600000),spread:1+Math.random()*3,
+      price_z:(Math.random()-0.5)*5,dxy:'104.'+Math.floor(Math.random()*90),
+      jpy:'157.'+Math.floor(Math.random()*90),vix:(13+Math.random()*4).toFixed(1),
+      corr:(Math.random()*2-1).toFixed(2)});
+  },1400);
+}
+
+setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString();},1000);
+demo(); // start in demo so the screen is alive on first open
+</script>
+</body>
+</html>
